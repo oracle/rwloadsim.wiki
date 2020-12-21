@@ -1,1 +1,44 @@
-Welcome to the rwloadsim wiki!
+# The RWP*Load Simulator
+The RWP*Load Simulator is a tool developed by the Real World Performance group at Oracle Corporation. While it nicely fills the somewhat void space between the Oracle database, Linux scripting, programming in e.g. C or Java, it also bridges a bit of the way into complex benchmarking tools.
+
+If you ever had a need to do any of these:
+
+* Write scripts for Linux (bash, awk, sed) that integrates easily with the Oracle database
+* Simulate workloads while experimenting with database or application side parameters
+* Exercise limits of your environment
+* Automatically create html reports with graphs showing scaling, performance, etc
+* Get further statistics about application or database performance to embed in reports
+
+and you found the standard sqlplus tool to be too limited and found that writing a full application in e.g. Java, C++ or Python to be too complex, you are likely to find rwloadsim to suit you well.
+
+If you think of a bit of awk, a bit of bash, a bit of PL/SQL, a bit of C/Java all put into one tool, you will have a bit of an idea about what rwloadsim is. In its core, it is a programming language that takes a bit of each of these known tools and integrates them into one. As a very small example, this code will display rows from the EMP table that you probably have used before.  If the following is in a file called emp.rwl:
+
+```
+# declare a database
+database db username "scott" password "{password}" connect "/host/service" default;
+# and some variables
+integer empno, deptno:=10, numemps:=0; $useroption:deptno
+string ename;
+# and a sql statement:
+sql selemps
+  select empno, ename from emp where deptno=:1;
+  define 1 empno, 2 ename; # As it is a query, define the select list elements
+  bind 1 deptno; # Bind the single placeholder to a variable
+  array 10; # Set an array size
+end;
+for selemps loop # Execute a cursor loop
+  printline empno, ename; # print something to stdout
+  numemps := numemps + 1; # count the number of rows
+end loop;
+
+if numemps=0 then # If there were no rows, print a message
+  printline "No employees in department", deptno;
+end if;
+```
+
+You can execute ```rwloadsim --deptno=20 emp.rwl```
+and you will get a list of employees in department 20.
+
+The RWP*Load Simulator comes complete with users documentation (to be read directly at Github), reference documentation (available after install), simple demos to get you started and a complete oltp workload. The latter is vaguely similar to Swingbench. 
+
+You should typically start with a binary distribution (found at Github releases), but you can also build it from sources or just get the sources to come under the hood. It is written in C with use of flex and bison. It is strongly recommended that you also have gnuplot and that you have a place to put html files such that you can view them from a browser.
