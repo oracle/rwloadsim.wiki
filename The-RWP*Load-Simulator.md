@@ -11,11 +11,11 @@ If you ever had a need to do any of these:
 
 and you found the standard sqlplus tool to be too limited and found that writing a full application in e.g. Java, C++ or Python to be too complex, you are likely to find rwloadsim to suit you well.
 
-If you think of a bit of awk, a bit of bash, a bit of PL/SQL, a bit of C/Java all put into one tool, you will have a bit of an idea about what rwloadsim is. In its core, it is a programming language that takes a bit of each of these known tools and integrates them into one. As a very small example, this code will display rows from the EMP table that you probably have used before.  If the following is in a file called emp.rwl:
+If you think of a bit of awk, a bit of bash, a bit of PL/SQL, a bit of C/Java all put into one tool, you will have a bit of an idea about what rwloadsim is. In its core, it is a programming language that takes a bit of each of these known tools and integrates them into one. As a very small example, this code will display rows from the EMP table that you probably have used before.  If the following is in a file called emp.rwl (well, you need correct credentials and connect string):
 
 ```
 # declare a database
-database db username "scott" password "{password}" connect "/host/service" default;
+database db username "scott" password "{password}" connect "//host/service" default;
 # and some variables
 integer empno, deptno:=10, numemps:=0; $useroption:deptno
 string ename;
