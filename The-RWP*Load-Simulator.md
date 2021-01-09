@@ -6,7 +6,7 @@ If you ever had a need to do any of these:
 * Write scripts for Linux (bash, awk, sed) that integrates easily with the Oracle database
 * Simulate workloads while experimenting with database or application side parameters
 * Experiment with different sizes of session pools and different connections methods
-* Exercise limits of your environment
+* Exercise limits of your environment; find where the "hockey stick" curve bends
 * Automatically create html reports with graphs showing scaling, performance, etc
 * Get further statistics about application or database performance to embed in reports
 
@@ -40,8 +40,8 @@ end if;
 You can execute ```rwloadsim --deptno=20 emp.rwl```
 and you will get a list of employees in department 20.
 
-The RWP*Load Simulator comes complete with users documentation (to be read directly at Github), reference documentation (available after install), simple demos to get you started and a complete oltp workload. The latter is vaguely similar to Swingbench. 
+The RWP*Load Simulator comes complete with users guide (to be read directly at Github), reference documentation (available after install), simple demos to get you started and a complete oltp workload. The latter is vaguely similar to Swingbench. 
 
 It is important to understand that rwloadsim is _not_ a general purpose application programming environment; it is a scripting and workload simulation tool. If you attempt using it beyond its design goals, you will quickly observe limitations. As just one example, there is a complete lack of a graphical interface, and the only reason you can get html pages with graphics out of it is that you can write code that generates html and code that calls gnuplot.
 
-You should typically start with a binary distribution (found at Github releases), but you can also build it from sources or just get the sources to get under the hood. It is written in C with use of flex and bison. It is strongly recommended that you also have gnuplot and that you have a place to put html files such that you can view them from a browser.
+You should typically start with a binary distribution (found at Github releases), but you can also build it from sources or just look the sources to get under the hood. It is written in C with use of flex and bison. It is strongly recommended that you also have gnuplot and that you have a place to put html files such that you can view them from a browser.
