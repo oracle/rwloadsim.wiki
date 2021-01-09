@@ -12,14 +12,16 @@ If you ever had a need to do any of these:
 
 and you found the standard sqlplus tool to be too limited and found that writing a full application in e.g. Java, C++ or Python to be too complex, you are likely to find rwloadsim to suit you well.
 
-If you take a bit of awk, a bit of bash, a bit of PL/SQL, a bit of C/Java and put it all into one tool, you will have an idea about what rwloadsim is. In its core, it is a programming language that takes a bit of each of these known tools and programming languages and integrates them into one. As a very small example, this code will display rows from the EMP table that you probably have used before.  If the following is in a file called emp.rwl (well, you need correct credentials and connect string):
+If you think of a bit of bash and SQL, a dose of PL/SQL, a nip of C or Java, a dash of awk, a grain of sed plus a few drops of secret sauce and put it all into one tool, you will have an idea about what rwloadsim is. In its core, it is a programming language that takes a bit of each of these known tools and programming languages and integrates them into one. As a very small example, this code will display rows from the EMP table that you probably have used before.  If the following is in a file called emp.rwl (well, you need correct credentials and connect string):
 
 ```
 # declare a database
 database db username "scott" password "{password}" connect "//host/service" default;
+
 # and some variables
 integer empno, deptno:=10, numemps:=0; $useroption:deptno
 string ename;
+
 # and a sql statement:
 sql selemps
   select empno, ename from emp where deptno=:1;
@@ -27,6 +29,7 @@ sql selemps
   bind 1 deptno; # Bind the single placeholder to a variable
   array 10; # Set an array size
 end;
+
 for selemps loop # Execute a cursor loop
   printline empno, ename; # print something to stdout
   numemps := numemps + 1; # count the number of rows
