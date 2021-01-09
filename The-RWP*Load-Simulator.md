@@ -5,10 +5,10 @@ If you ever had a need to do any of these:
 
 * Write scripts for Linux (bash, awk, sed) that integrates easily with the Oracle database
 * Simulate workloads while experimenting with database or application side parameters
-* Experiment with different sizes of session pools and different connections methods
+* Experiment with different connection methods or different sizes of session pools
 * Exercise limits of your environment; find where the "hockey stick" curve bends
 * Automatically create html reports with graphs showing scaling, performance, etc
-* Get further statistics about application or database performance to embed in reports
+* Get statistics about application or database performance to embed in reports
 
 and you found the standard sqlplus tool to be too limited and found that writing a full application in e.g. Java, C++ or Python to be too complex, you are likely to find rwloadsim to suit you well.
 
