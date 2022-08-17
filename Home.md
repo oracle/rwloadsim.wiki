@@ -1,1 +1,1 @@
-Welcome to the rwloadsim wiki!
+* Brief description of RWP*Load Simulator
