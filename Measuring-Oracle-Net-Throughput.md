@@ -99,7 +99,7 @@ After execution, the generated csv file may contain:
 which potentially could be used as input to gnuplot. If you additionally provide the --csvexcel option, the format will useful for processing using typical office software on a Windows PC.
 
 Note that each execution of the tool writes one line of data to the csv file and that each line contains these four values:
-1. The concurrency used
+1. The concurrency used.
 2. The logical throughput in MB/s, i.e. based on the amount of data received by the query executed.
 3. The physical throughput in MB/s which is based on queries against v$ tables for the statistics 'bytes sent via SQL*Net to client'. If the necessary v$ views cannot be accessed, the value will be 0.
 4. A value of 0 indicates the results are valid and that all concurrent streams started at the same time. A non zero value indicates some streams were late in starting making results unreliable. The actual value is the required value for the --rampup parameter.
