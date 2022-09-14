@@ -32,3 +32,40 @@ All threads connected
 Actual throughput test now running 20 s
 Throughput estimate 0.248 GB/s logical, 0.248 GB/s physical
 ```
+
+## Documentation
+The tool is documented using ```rwlman nettrhoughput``` if you have a full installation of
+the RWP\*Load Simulator. Otherwise, if you have a download of the generated executable, it 
+can be provided a -h option, which produces this output:
+
+```
+RWP*Net Throughput Release 3.0.2.11 Development on Wed, 14 Sep 2022 14:51:47 UTC
+netthroughput - Measure Oracle Net throughput from database to client
+This utility makes a database connection and runs queries sending large
+data amounts back to the client and use that to measure the throughput.
+You provide a number of concurrent streams doing this and can by increasing
+the count get an estimate of the maximum throughput available.
+If there is access to v$mystat, both physical and logical throughput
+will be output; otherwise only logical is available.
+-l u/p@c          : Compulsory option providing database credentials
+--period=N        : Set run period, default is 60s
+--verbosetest     : Make output more verbose
+--concurrency=N   : Run this many concurrent throughput tests, default 1
+--fetcharray=N    : Use this array size, default 8 meaning ~100kB in each array fetch
+--rampup=N        : Set rampup period for throughput tests, default is 5s
+--mbperquery=M    : Change the default of 1MB per query
+--csvoutput=file  : Write pure csv data to this file
+--csvappend=file  : Append pure csv data to this file
+--csvexcel        : Use ';' field separator and CRLF line terminator in csv file
+If you create a csv file, it always has four columns:
+1: the value of concurrency
+2: the logical throughput in MB/s
+3: the physical throughput in MB/s or 0 if not available
+4: 0 if data is reliable, otherwise the needed rampup
+```
+* The -l option is compulsory and is the username, password and connect string (either URL style or entry in tnsnames.ora) to the database. You can omit the password in which case the tool will prompt for it. This is similar to how SQL*Plus works.
+* By default, the test runs for 60s, the --period option can be used to change this.
+* By default, only one stream executes the query. To use multiple streams, use the --concurrency option.
+* If you want the actual network packages to be different from the roughly 100kB, use --fetcharray with a value different from 8. You can similarly change the total size of each query using the --mbperquery option.
+* When multiple concurrent streams are running, it is important that the start and therefore run at exactly the same time. If rampup is slow, the tool will warn about some streams being late and suggest a new value for the --rampup parameter.
+* For generating csv files, see below.
