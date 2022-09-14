@@ -104,8 +104,7 @@ Note that each execution of the tool writes one line of data to the csv file and
 3. The physical throughput in MB/s which is based on queries against v$ tables for the statistics 'bytes sent via SQL*Net to client'. If the necessary v$ views cannot be accessed, the value will be 0.
 4. A value of 0 indicates the results are valid and that all concurrent streams started at the same time. A non zero value indicates some streams were late in starting making results unreliable. The actual value is the required value for the --rampup parameter.
 ## Resource usage
-The tool has a relatively high resource consumption both on the database, on the client where it is executed on the network. 
+The tool has a relatively high resource consumption both on the database, on the client where it is executed, and on the network. 
 Although it is assumed that increased concurrency eventually will result in the network being the bottleneck, this cannot be 
 guaranteed. 
-If possible, it is therefore suggested to run "top" or similar on both the client and the database server to ensure either of these
-do not reach cpu exhaustion.
+If possible, it is therefore suggested to run "top" or similar on both the client and the database server to ensure neither of these reach cpu exhaustion.
