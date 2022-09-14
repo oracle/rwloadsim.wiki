@@ -34,7 +34,7 @@ Throughput estimate 0.248 GB/s logical, 0.248 GB/s physical
 ```
 If you have downloaded the simple, generated utility, and saved it somewhere in your PATH, the similar call would be:
 ```
-netthroughput -ul username/{password}@//host/db --period=20 --concurrency=2
+netthroughput -l username/{password}@//host/db --period=20 --concurrency=2
 ```
 ## Documentation
 The tool is documented using ```rwlman nettrhoughput``` if you have a full installation of
@@ -79,10 +79,10 @@ One suggestion is to use a loop like:
 ```
 for cur in 2 4 6 8 10 12 14 16 18 20
 do
-  netthroughput --csvappend=mytp.csv -ul username/{password}@//host/db --concurrency=$cur
+  netthroughput --csvappend=mytp.csv -l username/{password}@//host/db --concurrency=$cur
 done
 ```
-After execution, the generated csv file may contain:
+After execution, the generated mytp.csv file may contain:
 ```
 #streams logicalMB/s physicalMB/s rampupneed
 2 145.714 145.698 0
@@ -96,7 +96,7 @@ After execution, the generated csv file may contain:
 18 1454.045 1453.883 0
 20 1625.603 1625.422 0
 ```
-which potentially could be used as input to gnuplot. If you additionally provide the --csvexcel option, the format will useful for processing using typical office software on a Windows PC.
+which potentially could be used as input to gnuplot. If you additionally provide the --csvexcel option, the format will be useful for processing using typical office software on a Windows PC.
 
 Note that each execution of the tool writes one line of data to the csv file and that each line contains these four values:
 1. The concurrency used.
