@@ -73,7 +73,7 @@ If you create a csv file, it always has four columns:
 * When multiple concurrent streams are running, it is important that the start and therefore run at exactly the same time. If rampup is slow, the tool will warn about some streams being late and suggest a new value for the --rampup parameter.
 * For generating csv files, see below.
 
-## Using csv output files
+## Generating csv output files
 You typically need to perform multiple executions with increasing values for the --concurrency option. To further analyze data from doing this, you can use the various csv options to create a csv file with the data.
 One suggestion is to use a loop like:
 ```
@@ -97,3 +97,9 @@ After execution, the generated csv file may contain:
 20 1625.603 1625.422 0
 ```
 which potentially could be used as input to gnuplot. If you additionally provide the --csvexcel option, the format will useful for processing using typical office software on a Windows PC.
+## Resource usage
+The tool has a relatively high resource consumption both on the database, on the client where it is executed on the network. 
+Although it is assumed that increased concurrency eventually will result in the network being the bottleneck, this cannot be 
+guaranteed. 
+If possible, it is therefore suggested to run "top" or similar on both the client and the database server to ensure either of these
+do not reach cpu exhaustion.
