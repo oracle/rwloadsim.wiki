@@ -15,7 +15,7 @@ The goal of this approach is to ensure network traffic dominates such that calcu
 
 To use the tool, credentials to connect to the database (username, password, connect string) are needed, and if these allow queries to v$ views, the results will include values based on physical byte counts. Otherwise, only ability to connect to the database is need and no schema objects are created or used.
 
-A sample call and output is:
+A sample call and output (using the full distribution of the RWP*Load Simulator) is:
 
 ```
 rwloadsim -ul username/{password}@//host/db --period=20 --concurrency=2 netthroughput.rwl
@@ -32,7 +32,10 @@ All threads connected
 Actual throughput test now running 20 s
 Throughput estimate 0.248 GB/s logical, 0.248 GB/s physical
 ```
-
+If you have the simple, generated utility saved somewhere in your PATH, the similar call would be:
+```
+netthroughput -ul username/{password}@//host/db --period=20 --concurrency=2
+```
 ## Documentation
 The tool is documented using ```rwlman nettrhoughput``` if you have a full installation of
 the RWP\*Load Simulator. Otherwise, if you have a download of the generated executable, it 
@@ -69,3 +72,28 @@ If you create a csv file, it always has four columns:
 * If you want the actual network packages to be different from the roughly 100kB, use --fetcharray with a value different from 8. You can similarly change the total size of each query using the --mbperquery option.
 * When multiple concurrent streams are running, it is important that the start and therefore run at exactly the same time. If rampup is slow, the tool will warn about some streams being late and suggest a new value for the --rampup parameter.
 * For generating csv files, see below.
+
+## Using csv output files
+You typically need to perform multiple executions with increasing values for the --concurrency option. To further analyze data from doing this, you can use the various csv options to create a csv file with the data.
+One suggestion is to use a loop like:
+```
+for cur in 2 4 6 8 10 12 14 16 18 20
+do
+  netthroughput --csvappend=mytp.csv -ul username/{password}@//host/db --concurrency=$cur
+done
+```
+After execution, the generated csv file may contain:
+```
+#streams logicalMB/s physicalMB/s rampupneed
+2 145.714 145.698 0
+4 308.625 308.590 0
+6 487.931 487.877 0
+8 635.595 635.524 0
+10 811.702 811.612 0
+12 962.215 962.108 0
+14 1140.971 1140.845 0
+16 1284.486 1284.344 0
+18 1454.045 1453.883 0
+20 1625.603 1625.422 0
+```
+which potentially could be used as input to gnuplot. If you additionally provide the --csvexcel option, the format will useful for processing using typical office software on a Windows PC.
