@@ -13,7 +13,7 @@ The netthroughput tool measures throughput by executing a query with the followi
 * One or more concurrent streams, each with their own database connection, are executed.
 The goal of this approach is to ensure network traffic dominates such that calculations of the transfer speed can be expected to truly represent Oracle Net throughput. The (almost) random and high entropy nature of the data should also ensure no or only little compression takes place.
 
-To use the tool, credentials to connect to the database (username, password, connect string) are needed, and if these allow queries to v$ views, the results will include values based on physical byte counts. Otherwise, only ability to connect to the database is need and no schema objects are created or used.
+To use the tool, credentials to connect to the database (username, password, connect string) are needed, and if these allow queries to v$ views, the results will include values based on physical byte counts. Otherwise, only ability to connect to the database is needed and no schema objects are created or used.
 
 A sample call and output (using the full distribution of the RWP*Load Simulator) is:
 
@@ -32,7 +32,7 @@ All threads connected
 Actual throughput test now running 20 s
 Throughput estimate 0.248 GB/s logical, 0.248 GB/s physical
 ```
-If you have the simple, generated utility saved somewhere in your PATH, the similar call would be:
+If you have downloaded the simple, generated utility, and saved it somewhere in your PATH, the similar call would be:
 ```
 netthroughput -ul username/{password}@//host/db --period=20 --concurrency=2
 ```
