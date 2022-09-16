@@ -1,3 +1,5 @@
+## NOTE
+The nettroughput utility is only available once 3.0.3 gets released. Until then, you will need to do you own compile of rwloadsim.
 ## Background
 Many database application transfer large amounts of data between the database and some client or application server, and often does that using one or many concurrent "streams" of data. This is in particular the case for data warehouse style applications that import or export to or from the database. There are often figures available for the transfer speeds of the physical network, but in addition to these, getting an actual measure on the "database wire" is in many cases valuable information.
 
