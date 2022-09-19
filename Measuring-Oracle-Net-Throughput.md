@@ -1,5 +1,3 @@
-## NOTE
-The nettroughput utility is only available once 3.0.3 gets released. Until then, you will need to do you own compile of rwloadsim.
 ## Background
 Many database application transfer large amounts of data between the database and some client or application server, and often does that using one or many concurrent "streams" of data. This is in particular the case for data warehouse style applications that import or export to or from the database. There are often figures available for the transfer speeds of the physical network, but in addition to these, getting an actual measure on the "database wire" is in many cases valuable information.
 
@@ -26,9 +24,6 @@ RWP*Load Simulator Release 3.0.2.11 Development on Wed, 14 Sep 2022 09:36:56 UTC
 Connected default database to:
 Oracle Database 21c Enterprise Edition Release 21.0.0.0.0 - Production
 
-Preparations taking up to 15 s
-Pure database time per throughput query: mean 1.42 ms, stddev 0.00
-Network and database time for throughput query: mean 7.81 ms, stddev 0.14
 Connecting sessions
 All threads connected
 Actual throughput test now running 20 s
