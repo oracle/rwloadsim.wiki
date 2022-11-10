@@ -24,6 +24,11 @@ Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
 0.463 9.0
 ociping mean=0.525 stddev=0.094
 ```
+Note that the above call with the executable call ociping is assuming you have the stand-alone download.  If you have the full installation, you should use rwloadsim with the -u option to find the ociping.rwl script and the above call would be:
+```
+rwloadsim -u ociping.rwl -l username/{password}@//host/machine --period=10
+```
+
 
 ## The connping tool
 The connping tool has a few differences to the ociping tool, most importantly that it does not only establish one database connection initially, in stead it will establish a new database connection every second and subsequently use that database connection to perform the OCIPing() call. Additionally, it will also execute a very simple 'select 1 from dual' query.  The time to do all three: Logon to the database, do OCIPing() and do the query is output. By default, connping runs for 60 seconds and it shows the averages and standard deviation of all three at the end.
@@ -76,3 +81,9 @@ The time to establish connection, do OCIPing and query is output.
 
 ## Download
 Both tools are available in a single .tgz file that can be downloaded from https://github.com/oracle/rwloadsim/releases/tag/v3.0.2, where you should get generated-linux-x86_64-bin-3.0.2.tgz.  The file just contains the two tools, which can be put anywhere on the application server or client system from where you want to measure the latency. It is suggested that the binaries are put somewhere in your PATH.  An Oracle 19 (or newer) client environment and Oracle Linux 7 (or other distribution with glibc 2.14 or newer) is required.  If you are using an older systems, use generated-11-linux-x86_64-bin-3.0.2.4.tgz, which only requires Oracle 11 and glibc 2.7.
+
+## Using the full installation
+If you are using the full installation of rwloadsim in stead of the simple download of the stand-alone binaries, the binaries may not exist. In that case, you need to call rwloadsim with the -u option to find the actual rwl file. For the first ociping example above, this would mean:
+```
+rwloadsim -u ociping.rwl -l username/{password}@//host/machine --period=10
+```
