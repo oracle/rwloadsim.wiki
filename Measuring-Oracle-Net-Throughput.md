@@ -105,3 +105,12 @@ The tool has a relatively high resource consumption both on the database, on the
 Although it is assumed that increased concurrency eventually will result in the network being the bottleneck, this cannot be 
 guaranteed. 
 If possible, it is therefore suggested to run "top" or similar on both the client and the database server to ensure neither of these reach cpu exhaustion.
+## Using the full installation
+If you are using the full installation of rwloadsim in stead of the simple download of the stand-alone binaries, the binaries may not exist. In that case, you need to call rwloadsim with the -u option to find the actual rwl file. For the first ociping example above, this would mean:
+```
+rwloadsim -u netthroughput.rwl -l username/{password}@//host/db --period=20 --concurrency=2
+```
+With the full installation, you also have access to the complete man page if you type:
+```
+rwlman netthroughput
+```
