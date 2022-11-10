@@ -87,3 +87,7 @@ If you are using the full installation of rwloadsim in stead of the simple downl
 ```
 rwloadsim -u ociping.rwl -l username/{password}@//host/machine --period=10
 ```
+With the full installation, you also have access to the complete man page, which for e.g. connping is shown if you type:
+```
+rwlman connping
+```
