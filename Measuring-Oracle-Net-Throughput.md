@@ -108,7 +108,7 @@ If possible, it is therefore suggested to run "top" or similar on both the clien
 ## Using the full installation
 If you are using the full installation of rwloadsim in stead of the simple download of the stand-alone binaries, the binaries may not exist. In that case, you need to call rwloadsim with the -u option to find the actual rwl file. For the first ociping example above, this would mean:
 ```
-rwloadsim -u netthroughput.rwl -l username/{password}@//host/db --period=20 --concurrency=2
+rwloadsim -u -l username/{password}@//host/db netthroughput.rwl --period=20 --concurrency=2
 ```
 With the full installation, you also have access to the complete man page if you type:
 ```
