@@ -46,6 +46,10 @@ If copy to a cloud bucket is wanted, provide all these
 --bucket=<bucket>         - the name of the bucket to where the dump is copied
 --copyonly                - do not create the dump, only copy an existing dumpfile or logfile
 ```
+## Complete manual pages
+You will find complete manual pages using rwlman if you are using the full installation of rwloadsim. If you are using the stand alone binaries, the manual pages can be found at:
+* [Man page for awreport](https://oracle.github.io/rwloadsim/refman/awreport.html)
+* [Man page for awrdump](https://oracle.github.io/rwloadsim/refman/awrdump.html)
 
 # Initial access to awr data
 You will need to have username, password and connect string that allows you to access your database as a DBA. In the following, this will be written username/{password}@database_tp which could be making a connection via a downloaded wallet for an autonomous database. To see which awr repositories are available, use awreport with only credentials and no other options:
