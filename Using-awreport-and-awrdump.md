@@ -1,11 +1,11 @@
 # Overview
 The two utilities, awreport and awrdump, can be used to create awr reports in html or text format, or to create a dump (extract) of the awr repository. All that is required for them is the ability to connect to the database using an account with DBA privileges, typically named SYSTEM, ADMIN or PDBADMIN. They can therefore also be used with autonomous database.
 
-The utilities are included in the full distribution of rwloadsim, and as stand-alone binaries. In both cases, you will need an Oracle client distribution as well such as [Instant Client](https://www.oracle.com/database/technologies/instant-client/linux-x86-64-downloads.html); Basic Light is sufficient. It is recommended that you choose the latest version available, which can be directly via [this link for Basic Lite](https://download.oracle.com/otn_software/linux/instantclient/instantclient-basiclite-linuxx64.zip).
+The utilities are included in the full distribution of rwloadsim, and as stand-alone binaries. In both cases, you will need an Oracle client distribution as well such as [Instant Client](https://www.oracle.com/database/technologies/instant-client/linux-x86-64-downloads.html); Basic Light is sufficient. It is recommended that you choose the latest version available, which can be retrieved directly via [this link for Basic Lite](https://download.oracle.com/otn_software/linux/instantclient/instantclient-basiclite-linuxx64.zip).
 
 # Installation
 You can either install the full rwloadsim distribution [as described here](https://oracle.github.io/rwloadsim/INSTALL.html)
-or you can install the simpler [stand alone binaries](https://github.com/oracle/rwloadsim/wiki/Installing-stand-alone-binaries). The former, full installation is suggested if you generally want to use the RWP*Load Simulator, the latter is suggested if you only are interested in the awreport and awrdump utilities.
+or you can install the simpler [stand alone binaries](https://github.com/oracle/rwloadsim/wiki/Installing-stand-alone-binaries). The former, full installation is suggested if you generally want to use the RWP*Load Simulator, the latter is suggested if you only are interested in the awreport and awrdump utilities (in addition to ociping, connping and netthroughput that also are included).
 
 After installation, you have access to awreport and awrdump, both will show a brief help if called with just a -h option as shown here
 
@@ -170,4 +170,4 @@ Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
 Dump file 2286054548_96950_97047.dmp of size 140652544 (134.1MiB) found in directory DATA_PUMP_DIR
 Copying 2286054548_96950_97047.dmp to https://swiftobjectstorage.us-phoenix-1.oraclecloud.com/v1/mytenancy/awrbucket/2286054548_96950_97047.dmp
 ```
-If you already have create the dump file and you just want to upload it to a bucket, add the --copyonly option.
+If you already have created the dump file and you just want to upload it to a bucket, add the --copyonly option which causes the first part with the actual dump creation to be skipped.
