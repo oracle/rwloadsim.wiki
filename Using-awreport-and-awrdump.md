@@ -7,4 +7,33 @@ The utilities are included in the full distribution of rwloadsim, and as stand-a
 Please follow the instructions [for installing stand alone binaries](https://github.com/oracle/rwloadsim/wiki/Installing-stand-alone-binaries).
 
 # Initial access to awr data
-You will need to have username, password and connect string that allows you to access your database as a DBA. In the following, this will be written username/{password}@database_tp which could be making a connection via a downloaded wallet for an autonomous database.
+You will need to have username, password and connect string that allows you to access your database as a DBA. In the following, this will be written username/{password}@database_tp which could be making a connection via a downloaded wallet for an autonomous database. To see which awr repositories are available, use awreport with only credentials and no other options:
+```
+awreport -l username/{password}@database_tp
+
+RWP*AWR Report Release 3.0.3.17 Development on Thu, 24 Nov 2022 10:35:20 UTC
+Connected default database to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+       dbid con snap cnt instance list
+----------- --- -------- -------------
+  734638888  /      6506 1,2,3,4,5,6,7,8
+ 2286054548  P      6614 1,2,3,5,6,7,8
+```
+As the next step, list the snapshots per instance for a particular database by providing --dbid option:
+```
+awreport -l username/{password}@database_tp
+
+RWP*AWR Report Release 3.0.3.17 Development on Thu, 24 Nov 2022 10:35:20 UTC
+Connected default database to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+i#  losnap  hisnap  snaps       losnap_end      hisnap_end
+-- ------- ------- ------ ---------------- ---------------
+ 1   94164   97271   1750 2022.10.23T12:54 2022.11.24T10:16
+ 2   96906   96907      2 2022.11.20T12:46 2022.11.20T12:56
+ 3   96908   97271    364 2022.11.20T13:49 2022.11.24T10:16
+ 5   93965   94165    201 2022.10.21T12:59 2022.10.23T13:05
+ 6   94165   94183     19 2022.10.23T13:05 2022.10.23T18:06
+ 7   94172   95530   1354 2022.10.23T15:11 2022.11.06T12:06
+ 8   93965   96905   2924 2022.10.21T12:59 2022.11.20T11:54
+```
+
