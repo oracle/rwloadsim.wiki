@@ -6,6 +6,47 @@ The utilities are included in the full distribution of rwloadsim, and as stand-a
 # Installation
 Please follow the instructions [for installing stand alone binaries](https://github.com/oracle/rwloadsim/wiki/Installing-stand-alone-binaries).
 
+After installation, you have access to awreport and awrdump, both will show a brief help if called with just a -h option as shown here
+
+## awreport options
+```
+RWP*AWR Report Release 3.0.3.17 Development on Thu, 24 Nov 2022 10:57:16 UTC
+Show awr repository contents and create awr/ash reports
+-l u/p@c                      - compulsory option providing database credetials
+--dbid=<N>                    - list snapshots in this dbid; default list all dbids
+--instance=<N>                - limit listing to this instance
+--fromtime=YYYY.MM.DDTHH24:MI - list only snapshots after this time
+--totime=YYYY.MM.DDTHH24:MI   - list only snapshots before this time
+--no-headings                 - do not output headings
+To create an awr report, use the following options in addition to dbid and instance
+--begin-snap=<N>              - first awr snapshot; default is not to generate awr
+--end-snap=<N>                - last awr snapshot in report, default begin-snap+1
+To create an ash report, use the following options in addition to fromtime and totime
+--ash-slot-width=<D>          - slot width in seconds; defualt is not to generate ash
+To set directory, name and format of awr or ash, use any of these options:
+--output-directory=<dirname>  - create report in this directory rather than current
+--output-file=<file>          - specify file name rather than automatically generated
+--output-text                 - generate txt output rather than html
+```
+## awrdump options
+```
+RWP*AWR Dump Repository Release 3.0.3.17 Development on Thu, 24 Nov 2022 10:58:09 UTC
+Create an awr dump and potentially copy it to a cloud bucket
+--dbid=<N>                - dbid of the database from which awr is dumped
+--begin-snap=id           - first snapshot to export
+--end-snap=id             - last snapshot to export
+--directory=<directory>   - output to this directory
+--filename=<filename>     - output to this filename (.dmp extension will be added)
+--remove-file             - if the file already exists, remove it before creating dump
+--logfile=filename        - copy the logfile from data pump to the named local file
+If copy to a cloud bucket is wanted, provide all these
+--credential=<credential> - name of credential created using dbms_cloud.create_credential
+--region=<region>         - name of the region such as us-phoenix-1
+--tenancy=<tenancy>       - name of the tenancy owning the cloud bucket
+--bucket=<bucket>         - the name of the bucket to where the dump is copied
+--copyonly                - do not create the dump, only copy an existing dumpfile or logfile
+```
+
 # Initial access to awr data
 You will need to have username, password and connect string that allows you to access your database as a DBA. In the following, this will be written username/{password}@database_tp which could be making a connection via a downloaded wallet for an autonomous database. To see which awr repositories are available, use awreport with only credentials and no other options:
 ```
@@ -37,7 +78,7 @@ i#  losnap  hisnap  snaps       losnap_end      hisnap_end
  8   93965   96905   2924 2022.10.21T12:59 2022.11.20T11:54
 ```
 The next steps depend on your goal: You can either create an awr report by finding some "interesting" snapshot or you can create a datapump dump extract of all data or data in a selected time range.
-## Creating awr reports
+# Creating awr reports
 To create an awr report, you first need to find the snapshots. If as an example your interest is what happened on instance 3 on 2022.11.21, execute the following to see all snapshots available:
 ```
 awreport -l username/{password}@database_tp --dbid=2286054548 --instance=3 --fromtime=2022.11.21 --totime=2022.11.22
@@ -68,3 +109,61 @@ Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
 Generating awr to ./2286054548_3_97029_97031.html
 ```
 If you want to provide your own name for the file, use the --output-file option; if you want to put it in a different directory, use the --output-directory option.
+
+# Extract the awr repository to a datapump dump file
+Once you have identified a database (i.e. dbid) and the range of available awr data, you may want to extract the entire repository for some range of time to a datapump dump file. This can be done using the awrdump utility. You first need to identify the database directories to where the dump can be written, which will be shown if you only give database credentials and the --dbid option to awrdump:
+```
+awrdump -l username/{password}@database_tp --dbid=2286054548
+
+RWP*AWR Dump Repository Release 3.0.3.17 Development on Thu, 24 Nov 2022 11:01:42 UTC
+Connected default database to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+directory                      path
+------------------------------ ----
+ORACLE_BASE                    /u01/app/oracle
+ORACLE_HOME                    /u01/app/oracle/product/19.0.0.0/dbhome_1910
+DATA_PUMP_DIR                  /u03/dbfs/93BE77A8B880DA47E0535318000A4656/data/dpdump
+...
+SQL_TCB_DIR                    /u03/dbfs/93BE77A8B880DA47E0535318000A4656/data/tcb_dir
+```
+One of these will as shown above typically be named DATA_PUMP_DIR. To actually create the dump, provide --directory, --begin-snap and --end-snap. As an example if you want to dump the whole day 2022.11.21 as listed above, use this command (which will run for some time):
+```
+awrdump -l username/{password}@database_tp --dbid=2286054548 --begin-snap=96950 --end-snap=97047 --directory=DATA_PUMP_DIR
+
+RWP*AWR Dump Repository Release 3.0.3.17 Development on Thu, 24 Nov 2022 11:01:42 UTC
+Connected default database to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Dump file 2286054548_96950_97047.dmp of size 140652544 (134.1MiB) found in directory DATA_PUMP_DIR
+```
+# Preparing upload to an Oracle Cloud Infrastructure bucket
+If your database is an autonomous database in Oracle Cloud, you do not have access to directories on the database server, including the DATA_PUMP_DIR above. To make the dump accessible it must therefore first be uploaded to a bucket in your region and tenancy. This preparation must be done once per tenancy, user and region, and involves these steps:
+
+## Creating Auth Token and adding it as credentials
+From your OCI console, go to your own user under Identity->Users and select the option to create an Auth Token. Note that you can only have very few Auth Tokens and that the token identifier (a string of some 20 random characters) _will only be displayed once_, so you need to save it safely. You subsequently need to add that Auth Token as a credential in the ADMIN account of your autonomous database, which is done using dbms_cloud.create_credential. A typical call to do this would be to execute something like the following using sqlplus:
+```
+begin
+  dbms_cloud.create_credential
+  ( 'credname'
+  , username=>'first.last@example.com'
+  , password=>'abc.123-defgji>XYZ('
+  );
+end;
+```
+where the password is the contents of the Auth Token. If you have access to multiple autonomous databases, you need to do this once for each database.
+## Creating a bucket
+From your OCI console, go to the Object Storage and create a bucket. This step can be repeated for multiple regions, but the same bucket can very well be used for multiple databases in the same region.
+# Uploading the dump file to a bucket
+A bucket is identified by a total of four values: The name of your cloud tenancy, the name of the region, the credentials created in the previous step, and the actual bucket name. All these must be provided to awrdump in order to do the actual upload. A sample call to both create a dump and to upload it is:
+```
+awrdump -l username/{password}@database_tp --dbid=2286054548 --begin-snap=96950 --end-snap=97047 \
+  --directory=DATA_PUMP_DIR \
+  --credential=credname --region=us-phoenix-1 \
+  --tenancy=mytenancy --bucket=awrbucket
+RWP*AWR Dump Repository Release 3.0.3.17 Development on Thu, 24 Nov 2022 11:01:42 UTC
+Connected default database to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Dump file 2286054548_96950_97047.dmp of size 140652544 (134.1MiB) found in directory DATA_PUMP_DIR
+Copying 2286054548_96950_97047.dmp to https://swiftobjectstorage.us-phoenix-1.oraclecloud.com/v1/mytenancy/awrbucket/2286054548_96950_97047.dmp
+```
+
+```
