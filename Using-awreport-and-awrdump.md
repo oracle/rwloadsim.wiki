@@ -21,7 +21,7 @@ Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
 ```
 As the next step, list the snapshots per instance for a particular database by providing --dbid option:
 ```
-awreport -l username/{password}@database_tp
+awreport -l username/{password}@database_tp --dbid=2286054548
 
 RWP*AWR Report Release 3.0.3.17 Development on Thu, 24 Nov 2022 10:35:20 UTC
 Connected default database to:
@@ -36,4 +36,35 @@ i#  losnap  hisnap  snaps       losnap_end      hisnap_end
  7   94172   95530   1354 2022.10.23T15:11 2022.11.06T12:06
  8   93965   96905   2924 2022.10.21T12:59 2022.11.20T11:54
 ```
+The next steps depend on your goal: You can either create an awr report by finding some "interesting" snapshot or you can create a datapump dump extract of all data or data in a selected time range.
+## Creating awr reports
+To create an awr report, you first need to find the snapshots. If as an example your interest is what happened on instance 3 on 2022.11.21, execute the following to see all snapshots available:
+```
+awreport -l username/{password}@database_tp --dbid=2286054548 --instance=3 --fromtime=2022.11.21 --totime=2022.11.22
 
+RWP*AWR Report Release 3.0.3.17 Development on Thu, 24 Nov 2022 10:35:20 UTC
+Connected default database to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+i#     snap    snap_end_time   instance_start
+--  ------- ---------------- ----------------
+ 3    96950 2022.11.21T00:02 2022.11.20T13:23
+ 3    96951 2022.11.21T00:13 2022.11.20T13:23
+ 3    96952 2022.11.21T00:16 2022.11.20T13:23
+ 3    96953 2022.11.21T00:23 2022.11.20T13:23
+ 3    96954 2022.11.21T00:26 2022.11.20T13:23
+...
+ 3    97044 2022.11.21T23:29 2022.11.20T13:23
+ 3    97045 2022.11.21T23:32 2022.11.20T13:23
+ 3    97046 2022.11.21T23:58 2022.11.20T13:23
+ 3    97047 2022.11.22T00:00 2022.11.20T13:23
+```
+Finally create an actual awr report specifying two snapshots of interest:
+```
+awreport -l username/{password}@database_tp --dbid=2286054548 --instance=3 --snap-begin=97029 --snap-end=97031
+
+RWP*AWR Report Release 3.0.3.17 Development on Thu, 24 Nov 2022 10:35:20 UTC
+Connected default database to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Generating awr to ./2286054548_3_97029_97031.html
+```
+If you want to provide your own name for the file, use the --output-file option; if you want to put it in a different directory, use the --output-directory option.
