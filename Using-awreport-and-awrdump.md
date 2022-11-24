@@ -4,7 +4,8 @@ The two utilities, awreport and awrdump, can be used to create awr reports in ht
 The utilities are included in the full distribution of rwloadsim, and as stand-alone binaries. In both cases, you will need an Oracle client distribution as well such as [Instant Client](https://www.oracle.com/database/technologies/instant-client/linux-x86-64-downloads.html); Basic Light is sufficient. It is recommended that you choose the latest version available, which can be directly via [this link for Basic Lite](https://download.oracle.com/otn_software/linux/instantclient/instantclient-basiclite-linuxx64.zip).
 
 # Installation
-Please follow the instructions [for installing stand alone binaries](https://github.com/oracle/rwloadsim/wiki/Installing-stand-alone-binaries).
+You can either install the full rwloadsim distribution [as described here](https://oracle.github.io/rwloadsim/INSTALL.html)
+or you can install the simpler [stand alone binaries](https://github.com/oracle/rwloadsim/wiki/Installing-stand-alone-binaries). The former, full installation is suggested if you generally want to use the RWP*Load Simulator, the latter is suggested if you only are interested in the awreport and awrdump utilities.
 
 After installation, you have access to awreport and awrdump, both will show a brief help if called with just a -h option as shown here
 
