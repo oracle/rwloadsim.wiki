@@ -165,5 +165,4 @@ Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
 Dump file 2286054548_96950_97047.dmp of size 140652544 (134.1MiB) found in directory DATA_PUMP_DIR
 Copying 2286054548_96950_97047.dmp to https://swiftobjectstorage.us-phoenix-1.oraclecloud.com/v1/mytenancy/awrbucket/2286054548_96950_97047.dmp
 ```
-
-```
+If you already have create the dump file and you just want to upload it to a bucket, add the --copyonly option.
