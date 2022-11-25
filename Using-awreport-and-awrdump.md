@@ -82,7 +82,7 @@ i#  losnap  hisnap  snaps       losnap_end      hisnap_end
  7   94172   95530   1354 2022.10.23T15:11 2022.11.06T12:06
  8   93965   96905   2924 2022.10.21T12:59 2022.11.20T11:54
 ```
-The next steps depend on your goal: You can either create an awr report by finding some "interesting" snapshot or you can create a datapump dump extract of all data or data in a selected time range.
+The next steps depend on your goal: You can either create an awr report by finding some "interesting" snapshots or you can create a datapump dump extract of all data or data in a selected snapshot range.
 # Creating awr reports
 To create an awr report, you first need to find the snapshots. If as an example your interest is what happened on instance 3 on 2022.11.21, execute the following to see all snapshots available:
 ```
@@ -113,10 +113,10 @@ Connected default database to:
 Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
 Generating awr to ./2286054548_3_97029_97031.html
 ```
-If you want to provide your own name for the file, use the --output-file option; if you want to put it in a different directory, use the --output-directory option.
+If you want to provide your own name for the file, use the --output-file option; if you want to put it in a different directory, use the --output-directory option. If you omit --snap-end, it will be one larger than --snap-begin.
 
 # Extract the awr repository to a datapump dump file
-Once you have identified a database (i.e. dbid) and the range of available awr data, you may want to extract the entire repository for some range of time to a datapump dump file. This can be done using the awrdump utility. You first need to identify the database directories to where the dump can be written, which will be shown if you only give database credentials and the --dbid option to awrdump:
+Once you have identified a database (i.e. dbid) and the range of available awr data, you may want to extract the repository for some range of snapshots to a datapump dump file. This can be done using the awrdump utility. You first need to identify the database directories to where the dump can be written, which will be shown if you only give database credentials and the --dbid option to awrdump:
 ```
 awrdump -l username/{password}@database_tp --dbid=2286054548
 
@@ -141,7 +141,7 @@ Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
 Dump file 2286054548_96950_97047.dmp of size 140652544 (134.1MiB) found in directory DATA_PUMP_DIR
 ```
 # Preparing upload to an Oracle Cloud Infrastructure bucket
-If your database is an autonomous database in Oracle Cloud, you do not have access to directories on the database server, including the DATA_PUMP_DIR above. To make the dump accessible it must therefore first be uploaded to a bucket in your region and tenancy. This preparation must be done once per tenancy, user and region, and involves these steps:
+If your database is an autonomous database in Oracle Cloud, you do not have access to directories on the database server, including the DATA_PUMP_DIR above. To make the dump accessible it must therefore first be uploaded to a bucket in your region and tenancy. To do there, there is some preparation that must be done for your tenancy, user and region, which involves these steps:
 
 ## Creating Auth Token and adding it as credentials
 From your OCI console, go to your own user under Identity->Users and select the option to create an Auth Token. Note that you can only have very few Auth Tokens and that the token identifier (a string of some 20 random characters) _will only be displayed once_, so you need to save it safely. You subsequently need to add that Auth Token as a credential in the ADMIN account of your autonomous database, which is done using dbms_cloud.create_credential. A typical call to do this would be to execute something like the following using sqlplus:
@@ -154,7 +154,7 @@ begin
   );
 end;
 ```
-where the password is the contents of the Auth Token. If you have access to multiple autonomous databases, you need to do this once for each database.
+where the password is the contents of the Auth Token and the username is your email address. If you have access to multiple autonomous databases in the same tenancy, you need to add the Auth Token by calling dbms_cloud.create_credentail once for each database.
 ## Creating a bucket
 From your OCI console, go to the Object Storage and create a bucket. This step can be repeated for multiple regions, but the same bucket can very well be used for multiple databases in the same region.
 # Uploading the dump file to a bucket
