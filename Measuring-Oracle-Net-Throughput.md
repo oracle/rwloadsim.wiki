@@ -108,4 +108,4 @@ With the full installation, you additionally have access to the complete man pag
 ```
 rwlman netthroughput
 ```
-See https://github.com/oracle/rwloadsim/wiki/Measuring-Oracle-Net-Latency#documentation for download details.
+See https://github.com/oracle/rwloadsim/wiki/Measuring-Oracle-Net-Latency#download for download details.
