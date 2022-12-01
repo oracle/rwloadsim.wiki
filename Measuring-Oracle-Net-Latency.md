@@ -80,14 +80,14 @@ The time to establish connection, do OCIPing and query is output.
 * The --flush-output and --flush-csv file can be used to force flushing of data to respectively stdout and the csv file after each line. This is e.g. useful if you use the tool in a pipeline.
 
 ## Download
-Both tools are available in a single .tgz file that can be downloaded from https://github.com/oracle/rwloadsim/releases/tag/v3.0.2, where you should get generated-linux-x86_64-bin-3.0.2.tgz.  The file just contains the two tools, which can be put anywhere on the application server or client system from where you want to measure the latency. It is suggested that the binaries are put somewhere in your PATH.  An Oracle 19 (or newer) client environment and Oracle Linux 7 (or other distribution with glibc 2.14 or newer) is required.  If you are using an older systems, use generated-11-linux-x86_64-bin-3.0.2.4.tgz, which only requires Oracle 11 and glibc 2.7.
+Both tools are available in a single .tgz file that can be downloaded from https://github.com/oracle/rwloadsim/releases/tag/v3.0.4, where you should get generated-linux-x86_64-bin-3.0.4.tgz.  The file just contains the two tools, which can be put anywhere on the application server or client system from where you want to measure the latency. It is suggested that the binaries are put somewhere in your PATH.  An Oracle 19 (or newer) client environment and Oracle Linux 7 (or other distribution with glibc 2.14 or newer) is required.  If you are using an older systems, use generated-11-linux-x86_64-bin-3.0.4.tgz, which only requires Oracle 11 and glibc 2.7.
 
 ## Using the full installation
-If you are using the full installation of rwloadsim in stead of the simple download of the stand-alone binaries, the binaries may not exist. In that case, you need to call rwloadsim with the -u option to find the actual rwl file. For the first connping example above, this would mean:
+If you are using the full installation of rwloadsim in stead of the simple download of the stand-alone binaries, the commands are also available although they are shell scripts rather than binaries. The call is the same such as:
 ```
-rwloadsim -u -l username/{password}@tnsalias connping.rwl  --period=10
+connping -l username/{password}@tnsalias --period=10
 ```
-With the full installation, you also have access to the complete man page, which for e.g. connping is shown if you type:
+With the full installation, you additionally have access to the complete man page, which for e.g. connping is shown if you type:
 ```
 rwlman connping
 ```
