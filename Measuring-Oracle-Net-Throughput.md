@@ -15,10 +15,10 @@ The goal of this approach is to ensure network traffic dominates such that calcu
 
 To use the tool, credentials to connect to the database (username, password, connect string) are needed, and if these allow queries to v$ views, the results will include values based on physical byte counts. Otherwise, only ability to connect to the database is needed and no schema objects are created or used.
 
-A sample call and output (using the full distribution of the RWP*Load Simulator) is:
+A sample call and output is:
 
 ```
-rwloadsim -ul username/{password}@//host/db --period=20 --concurrency=2 netthroughput.rwl
+netthroughput -l username/{password}@//host/db --period=20 --concurrency=2
 
 RWP*Load Simulator Release 3.0.2.11 Development on Wed, 14 Sep 2022 09:36:56 UTC
 Connected default database to:
@@ -29,10 +29,7 @@ All threads connected
 Actual throughput test now running 20 s
 Throughput estimate 0.248 GB/s logical, 0.248 GB/s physical
 ```
-If you have downloaded the simple, generated utility, and saved it somewhere in your PATH, the similar call would be:
-```
-netthroughput -l username/{password}@//host/db --period=20 --concurrency=2
-```
+
 ## Documentation
 The tool is documented using ```rwlman nettrhoughput``` if you have a full installation of
 the RWP\*Load Simulator. Otherwise, if you have a download of the generated executable, it 
@@ -106,11 +103,8 @@ Although it is assumed that increased concurrency eventually will result in the 
 guaranteed. 
 If possible, it is therefore suggested to run "top" or similar on both the client and the database server to ensure neither of these reach cpu exhaustion.
 ## Using the full installation
-If you are using the full installation of rwloadsim in stead of the simple download of the stand-alone binaries, the binaries may not exist. In that case, you need to call rwloadsim with the -u option to find the actual rwl file. For the first ociping example above, this would mean:
-```
-rwloadsim -u -l username/{password}@//host/db netthroughput.rwl --period=20 --concurrency=2
-```
-With the full installation, you also have access to the complete man page if you type:
+The command is available in both the full rwloadsim installation and in the stand alone binary distribution.
+With the full installation, you additionally have access to the complete man page if you type:
 ```
 rwlman netthroughput
 ```
