@@ -102,9 +102,10 @@ The tool has a relatively high resource consumption both on the database, on the
 Although it is assumed that increased concurrency eventually will result in the network being the bottleneck, this cannot be 
 guaranteed. 
 If possible, it is therefore suggested to run "top" or similar on both the client and the database server to ensure neither of these reach cpu exhaustion.
-## Using the full installation
+## Download
 The command is available in both the full rwloadsim installation and in the stand alone binary distribution.
 With the full installation, you additionally have access to the complete man page if you type:
 ```
 rwlman netthroughput
 ```
+See https://github.com/oracle/rwloadsim/wiki/Measuring-Oracle-Net-Latency#documentation for download details.
