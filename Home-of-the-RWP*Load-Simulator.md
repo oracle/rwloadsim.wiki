@@ -4,7 +4,6 @@ To get a brief description of what rwloadsim is, click [this wiki page](https://
 ## Utilities included with the RWP*Load Simulator
 A handful of utilities written as rwloadsim scripts are included with the RWP*Load Simulator:
  
-* [Using and installing stand-alone binaries](https://github.com/oracle/rwloadsim/wiki/Installing-stand-alone-binaries)
 * [Measuring Oracle Net latency](https://github.com/oracle/rwloadsim/wiki/Measuring-Oracle-Net-Latency)
 * [Measuring Oracle Net throughput](https://github.com/oracle/rwloadsim/wiki/Measuring-Oracle-Net-Throughput)
 * [Using awrreport and awrdump](https://github.com/oracle/rwloadsim/wiki/Using-awrreport-and-awrdump)
