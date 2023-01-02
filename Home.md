@@ -2,4 +2,4 @@
 * [Measuring Oracle Net latency](https://github.com/oracle/rwloadsim/wiki/Measuring-Oracle-Net-Latency)
 * [Measuring Oracle Net throughput](https://github.com/oracle/rwloadsim/wiki/Measuring-Oracle-Net-Throughput)
 * [Installing stand alone binaries](https://github.com/oracle/rwloadsim/wiki/Installing-stand-alone-binaries)
-* [Using awreport and awrdump](https://github.com/oracle/rwloadsim/wiki/Using-awreport-and-awrdump)
+* [Using awrreport and awrdump](https://github.com/oracle/rwloadsim/wiki/Using-awrreport-and-awrdump)
