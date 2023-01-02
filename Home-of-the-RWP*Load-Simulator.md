@@ -1,4 +1,4 @@
-## A brief description of the complete RWP*Load Simulator
+## A brief description
 To get a brief description of what rwloadsim is, click [this wiki page](https://github.com/oracle/rwloadsim/wiki/The-RWP*Load-Simulator), [the users' guide](https://oracle.github.io/rwloadsim/), or go look at its [github repository](https://github.com/oracle/rwloadsim).
 
 ## Utilities included with the RWP*Load Simulator
