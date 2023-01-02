@@ -1,15 +1,15 @@
 # Overview
-The two utilities, awreport and awrdump, can be used to create awr reports in html or text format, or to create a dump (extract) of the awr repository. All that is required for them is the ability to connect to the database using an account with DBA privileges, typically named SYSTEM, ADMIN or PDBADMIN. They can therefore also be used with autonomous database.
+The two utilities, awrreport and awrdump, can be used to create awr reports in html or text format, or to create a dump (extract) of the awr repository. All that is required for them is the ability to connect to the database using an account with DBA privileges, typically named SYSTEM, ADMIN or PDBADMIN. They can therefore also be used with autonomous database.
 
 The utilities are included in the full distribution of rwloadsim, and as stand-alone binaries. In both cases, you will need an Oracle client distribution as well such as [Instant Client](https://www.oracle.com/database/technologies/instant-client/linux-x86-64-downloads.html); Basic Light is sufficient. It is recommended that you choose the latest version available, which can be retrieved directly via [this link for Basic Lite](https://download.oracle.com/otn_software/linux/instantclient/instantclient-basiclite-linuxx64.zip).
 
 # Installation
 You can either install the full rwloadsim distribution [as described here](https://oracle.github.io/rwloadsim/INSTALL.html)
-or you can install the simpler [stand alone binaries](https://github.com/oracle/rwloadsim/wiki/Installing-stand-alone-binaries). The former, full installation is suggested if you generally want to use the RWP*Load Simulator, the latter is suggested if you only are interested in the awreport and awrdump utilities (in addition to ociping, connping and netthroughput that also are included).
+or you can install the simpler [stand alone binaries](https://github.com/oracle/rwloadsim/wiki/Installing-stand-alone-binaries). The former, full installation is suggested if you generally want to use the RWP*Load Simulator, the latter is suggested if you only are interested in the awrreport and awrdump utilities (in addition to ociping, connping and netthroughput that also are included).
 
-After installation, you have access to awreport and awrdump, both will show a brief help if called with just a -h option as shown here
+After installation, you have access to awrreport and awrdump, both will show a brief help if called with just a -h option as shown here
 
-## awreport options
+## awrreport options
 ```
 RWP*AWR Report Release 3.0.3.17 Development on Thu, 24 Nov 2022 10:57:16 UTC
 Show awr repository contents and create awr/ash reports
@@ -33,6 +33,7 @@ To set directory, name and format of awr or ash, use any of these options:
 ```
 RWP*AWR Dump Repository Release 3.0.3.17 Development on Thu, 24 Nov 2022 10:58:09 UTC
 Create an awr dump and potentially copy it to a cloud bucket
+-l usr/pwd@con            - required option providing database credentials
 --dbid=<N>                - dbid of the database from which awr is dumped
 --begin-snap=id           - first snapshot to export
 --end-snap=id             - last snapshot to export
@@ -49,13 +50,13 @@ If copy to a cloud bucket is wanted, provide all these
 ```
 ## Complete manual pages
 You will find complete manual pages using rwlman if you are using the full installation of rwloadsim. If you are using the stand alone binaries, the manual pages can be found at:
-* [Man page for awreport](https://oracle.github.io/rwloadsim/refman/awreport.html)
+* [Man page for awrreport](https://oracle.github.io/rwloadsim/refman/awrreport.html)
 * [Man page for awrdump](https://oracle.github.io/rwloadsim/refman/awrdump.html)
 
 # Initial access to awr data
-You will need to have username, password and connect string that allows you to access your database as a DBA. In the following, this will be written username/{password}@database_tp which could be making a connection via a downloaded wallet for an autonomous database. To see which awr repositories are available, use awreport with only credentials and no other options:
+You will need to have username, password and connect string that allows you to access your database as a DBA. In the following, this will be written username/{password}@database_tp which could be making a connection via a downloaded wallet for an autonomous database. To see which awr repositories are available, use awrreport with only credentials and no other options:
 ```
-awreport -l username/{password}@database_tp
+awrreport -l username/{password}@database_tp
 
 RWP*AWR Report Release 3.0.3.17 Development on Thu, 24 Nov 2022 10:35:20 UTC
 Connected default database to:
@@ -67,7 +68,7 @@ Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
 ```
 As the next step, list the snapshots per instance for a particular database by providing --dbid option:
 ```
-awreport -l username/{password}@database_tp --dbid=2286054548
+awrreport -l username/{password}@database_tp --dbid=2286054548
 
 RWP*AWR Report Release 3.0.3.17 Development on Thu, 24 Nov 2022 10:35:20 UTC
 Connected default database to:
@@ -86,7 +87,7 @@ The next steps depend on your goal: You can either create an awr report by findi
 # Creating awr reports
 To create an awr report, you first need to find the snapshots. If as an example your interest is what happened on instance 3 on 2022.11.21, execute the following to see all snapshots available:
 ```
-awreport -l username/{password}@database_tp --dbid=2286054548 --instance=3 --fromtime=2022.11.21 --totime=2022.11.22
+awrreport -l username/{password}@database_tp --dbid=2286054548 --instance=3 --fromtime=2022.11.21 --totime=2022.11.22
 
 RWP*AWR Report Release 3.0.3.17 Development on Thu, 24 Nov 2022 10:35:20 UTC
 Connected default database to:
@@ -106,7 +107,7 @@ i#     snap    snap_end_time   instance_start
 ```
 Finally create an actual awr report specifying two snapshots of interest:
 ```
-awreport -l username/{password}@database_tp --dbid=2286054548 --instance=3 --snap-begin=97029 --snap-end=97031
+awrreport -l username/{password}@database_tp --dbid=2286054548 --instance=3 --snap-begin=97029 --snap-end=97031
 
 RWP*AWR Report Release 3.0.3.17 Development on Thu, 24 Nov 2022 10:35:20 UTC
 Connected default database to:
