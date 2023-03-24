@@ -132,7 +132,7 @@ DATA_PUMP_DIR                  /u03/dbfs/93BE77A8B880DA47E0535318000A4656/data/d
 ...
 SQL_TCB_DIR                    /u03/dbfs/93BE77A8B880DA47E0535318000A4656/data/tcb_dir
 ```
-One of these will as shown above typically be named DATA_PUMP_DIR. To actually create the dump, provide --directory, --begin-snap and --end-snap. As an example if you want to dump the whole day 2022.11.21 as listed above, use this command (which will run for some time):
+One of these will as shown above typically be named DATA_PUMP_DIR. To actually create the dump, provide --directory (which is the name shown in the directory column, and _not_ the actual path), --begin-snap and --end-snap. As an example if you want to dump the whole day 2022.11.21 as listed above, use this command (which will run for some time):
 ```
 awrdump -l username/{password}@database_tp --dbid=2286054548 --begin-snap=96950 --end-snap=97047 --directory=DATA_PUMP_DIR
 
