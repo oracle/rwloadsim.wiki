@@ -51,7 +51,7 @@ connect mean=320.93, stddev=39.90
 ociping mean=0.58, stddev=0.22
 dualping mean=0.56, stddev=0.07
 ```
-
+If you have an environment where network performance varies, you may need to run connping and/or ociping multiple times to get complete understanding.
 ## Documentation
 Both tools will show help if given a -h option, and both tools take the same arguments. As an example, this is the output from `connping -h`:
 
