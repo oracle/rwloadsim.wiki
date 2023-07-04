@@ -22,7 +22,8 @@ If you think of a bit of bash and SQL, a dose of PL/SQL, a nip of C or Java, a d
 database db username "scott" password "{password}" connect "//host/service" default;
 
 # and some variables
-integer empno, deptno:=10, numemps:=0; $useroption:deptno
+integer empno, deptno:=10, numemps:=0;
+$useroption:deptno # allow user to provide --deptno
 string ename;
 
 for
@@ -31,7 +32,7 @@ for
   /
 loop # Execute a cursor loop
   printf "%4d %s\n", empno, ename; # use printf to output something
-  numemps := numemps + 1; # count the number of rows
+  numemps += 1; # count the number of rows
 end loop;
 
 if numemps=0 then # If there were no rows, print a message
