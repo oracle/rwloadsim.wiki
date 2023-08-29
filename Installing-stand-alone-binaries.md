@@ -7,3 +7,4 @@ To install these stand alone binaries, follow these steps:
 * Download and install the latest stand alone distribution from [github rwloadsim releases](https://github.com/oracle/rwloadsim/releases); the file will be called something like generated-linux-x86_64-bin-3.0.4.tgz.
 * Run tar -zxvf on the downloaded file. You can either do it into an existing directory that is in your PATH or in a new directory created for the purpose that you subsequently include in PATH.
 * If you have the ability to do so, you can very well put both instant client and the the stand alone binaries into directories that are shared to multiple systems e.g. via NFS.
+* An Oracle 19 (or newer) client environment and Oracle Linux 7 (or other distribution with glibc 2.14 or newer) is required. If you are using an older systems, use the file with a name like generated-11-linux-x86_64-bin-3.0.5.tgz, which only requires Oracle 11 and glibc 2.7.
