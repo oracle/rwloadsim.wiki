@@ -101,4 +101,72 @@ Oracle Database 23c Enterprise Edition Release 23.0.0.0.0 - Production
 ```
 The next example is very similar and is included to show a few other important features of rwloadsim:
 * You can declare procedures that take arguments and possibly has local variables. See [the procedure declaration rwlman page](https://oracle.github.io/rwloadsim/refman/proceduredeclaration.html) for details.
-* There is a $longoption:file-count=1 directive to cause all but the first argument to be 
+* There is a $longoption:file-count=1 directive to cause all but the first argument to be taken as positional arguments.
+The code of this is:
+```
+# Show all employees in departments given on command line
+#
+# All options are positional except this file itself
+$longoption:file-count=1
+
+# Declare a procedure that take a deptartment number as argument
+procedure showemps(integer deptno)
+  # Declare some variables to receive output
+  string ename, dname;
+  integer empno;
+  double monthsal;
+  double comm;
+  # Declare a variable that will count the rows in initialize it
+  integer ecount := 0;
+  # Execute a sql cursor loop
+  # Note that the names of select list elements and of placeholders
+  # must match declared variables
+  for
+    select e.empno, e.ename, d.dname
+    , e.sal/12 monthsal
+    , e.comm 
+    from emp e join dept d
+    on e.deptno = d.deptno
+    where e.deptno = :deptno
+    /
+  loop
+    printf "%5d %10s %6.2f %10s %t6.0f\n", empno, ename, monthsal, dname, "No Com", comm ;
+    ecount += 1;
+  end loop;
+
+  if !ecount then
+    printline "no employees in department " deptno;
+  end if;
+end showemps;
+
+# Did the user provide department numbers?
+if not $# then
+  writeline stderr, "Please provide department numbers on command line";
+  exit 1;
+end if;
+
+# loop through all arguments
+while $#
+loop
+  showemps($1);
+  shift;
+end loop;
+```
+Again, if this is saved in a file called empsindept2.rwl, you can execute:
+```
+rwloadsim -l username/{password}@connect empsindept2.rwl 10 20 42
+
+RWP*Load Simulator Release 3.1.0.6 Development on Wed, 11 Oct 2023 13:29:27 UTC
+RWL-206: warning: OCI compile environment (21.11) is different from runtime (21.9)
+Connected default database to:
+Oracle Database 23c Enterprise Edition Release 23.0.0.0.0 - Production
+ 7782      CLARK 204.17 ACCOUNTING No Com
+ 7839       KING 416.67 ACCOUNTING No Com
+ 7934     MILLER 108.33 ACCOUNTING No Com
+ 7369      SMITH  66.67   RESEARCH No Com
+ 7566      JONES 247.92   RESEARCH No Com
+ 7788      SCOTT 250.00   RESEARCH No Com
+ 7876      ADAMS  91.67   RESEARCH No Com
+ 7902       FORD 250.00   RESEARCH No Com
+no employees in department 42
+```
