@@ -170,3 +170,41 @@ Oracle Database 23c Enterprise Edition Release 23.0.0.0.0 - Production
  7902       FORD 250.00   RESEARCH No Com
 no employees in department 42
 ```
+## A few DDL examples
+The next examples shows a few other important features of rwloadsim:
+* For loops can loop over a list of values or over a sequence of values
+* SQL statement can be made dynamic by the use of ampersand replacement similar to how sqlplus does it. Note that this needs to be explicitly enabled via a directive.
+* All SQL being executed can be logged to a file
+The first example shows how you can create a simple script that truncates a set of named tables:
+```
+$ampersand:on
+string tablename;
+for tablename := "table1", "tableabc", "tablethree", "lasttable"
+loop
+  truncate table &tablename.
+  /
+end loop;
+```
+The next example shows how you can create 10 identically shaped tables and log all SQL to a file named /tmp/logfile.txt
+```
+# Turn on ampersand replacement
+$ampersand:on
+# Log all sql being executed to a named file
+$sqllogging:file:"/tmp/logfile.txt"
+
+# Declare a few variables
+string tablename;
+integer t;
+# drop and create 10 tables
+for t := 1 .. 10 loop
+  # generate the tablename
+  sprintf tablename, "tab%02d", t;
+  # execute the ddl statements using ampersand replacement for the name of the table
+  drop table &tablename. purge
+  /
+  create table &tablename. 
+  ( a number primary key
+  , b varchar2(10))
+  /
+end loop;
+```
