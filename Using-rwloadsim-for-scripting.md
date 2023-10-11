@@ -16,7 +16,7 @@ An rwl script will typically need to deal connections to a single database schem
 ```
 rwloadsim -l username/{password}@connect myscript.rwl
 ```
-which causes your script to be executed with the default database provided on the command line. As a result, any SQL executed in your script will be executed against this database. Note that when you execute rwloadsim in this way, the memory where the actual password is stored will be erased immediately such that is is not visible to others on the system. You can alternatively omit the password in which case rwloadsim will prompt for it. 
+which causes your script to be executed with the default database provided on the command line. As a result, any SQL executed in your script will be executed against this database. Note that when you execute rwloadsim in this way, the memory where the actual password is stored will be erased immediately such that is is not visible to others on the system. You can alternatively omit the password in which case rwloadsim will prompt for it. The connect string can be URL style such as //hostname/service or it can be the name of an entry in tnsnames.ora. 
 
 Often, your script will need to take arguments, which can be positional or named as options, i.e. using one of these two models, or a combination of them:
 ```
@@ -27,7 +27,7 @@ As rwloadsim in the former case by default takes all arguments provided on the c
 ```
 $longoption:file-count=1
 ```
-It is recommended that you routinely do this in all rwl scripts and as a result, positional arguments will be available as $1, $2, \$3 etc with the count available as $\#. There is also a shift statement that shifts these to the left and reduced $#. See [ARGUMENTS.html](https://oracle.github.io/rwloadsim/ARGUMENTS.html) for details.
+It is recommended that you routinely do this in all rwl scripts and as a result, positional arguments will be available as `$1`, `$2`, `$3` etc with the count available as `$#`. There is also a `shift` statement that shifts these to the left and reduces `$#`. See [ARGUMENTS.html](https://oracle.github.io/rwloadsim/ARGUMENTS.html) for details.
 
 An alternative way to provide arguments to your rwl script is by adding long options that match one of your declared variables. If you e.g. add this code:
 ```
