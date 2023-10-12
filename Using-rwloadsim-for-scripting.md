@@ -1,4 +1,4 @@
-# Scripting using RWP*Load Simulator
+## Scripting using RWP*Load Simulator
 Whether your are a developer, a database administrator, performance engineer, or do some other work where you directly interact with the Oracle Database, you are likely to use standard tools like sqlplus or sqldeveloper as your daily routine. You may use such tools to execute SQL and/or PL/SQL, and you may frequently use the command like with a shell such as /bin/bash. Typing commands, typing SQL, and writing code or scripts are likely to be part of your routine.
 
 This is exactly where the RWP*Load Simulator fits well into your existing habits. In addition to its original design purpose of simulating load on an Oracle Database, it has also evolved to be a very useful scripting tool. You can think of it a bit as if you could write shell scripts that directly can execute SQL or PL/SQL, or as if PL/SQL could run on the client side. It effectively is a programming language that effectively combine typical scripting features of e.g. the shell with an ability to execute SQL.
@@ -210,3 +210,63 @@ for t := 1 .. 10 loop
   /
 end loop;
 ```
+## Generating an awr report
+The next example shows a few more important features that are relevant for scripting:
+* Verify that the user actually provided the -l option, this also shows a simple example of conditional code. For details see the [conditional compilation rwlman page](https://oracle.github.io/rwloadsim/refman/conditional.html).
+* Write output to a file, which is explained further in [FILE.md](https://github.com/oracle/rwloadsim/blob/master/docs/FILE.md).
+
+Note that this example is a highly simplified version of the complete awrreport.rwl script that is shipped as part of rwloadsim.
+```
+# Did the user give us a database via -l?
+$if not defined(default database) $then
+  writeline stderr, "Missing or incorrect -l option";
+  exit 1;
+$endif
+
+# declare some variables
+integer dbid, inst;
+integer bsnap, esnap;
+# make them settable on command line
+$useroption:dbid
+$useroption:inst
+$useroption:bsnap
+$useroption:esnap
+
+# and some more
+string(1000) ofile, output;
+file yt;
+$useroption:ofile
+
+# check values are provided
+if dbid is null or inst is null
+   or bsnap is null or esnap is null
+then
+  writeline stderr, "All of --dbid, --inst, --bsnap, --esnap must be provided";
+  exit 2;
+end if;
+
+# If the user didn't give an output file name, set one
+if ofile = "" then
+  sprintf ofile, "%d_%d_%d.txt", dbid, bsnap, esnap;
+end if;
+yt >= ofile; # open the file for writing
+
+# Execute the query
+# Note that the name of the select list element (output)
+# and of the placeholders are matched to variable names
+for 
+  select output 
+  from table(dbms_workload_repository.awr_report_text
+  (:dbid,:inst,:bsnap,:esnap))
+  /
+loop
+  writeline yt, output;
+end loop;
+
+yt := null; # close the file
+```
+## More examples
+The [public directory](https://github.com/oracle/rwloadsim/tree/master/public) of your rwloadsim installation has several scripts that are available for immediate use as documented [on the utilities rwlman page](https://oracle.github.io/rwloadsim/refman/utilities.html). A few examples of features used in these are:
+* [ashplot.rwl](https://github.com/oracle/rwloadsim/blob/master/public/ashplot.rwl) shows several examples of how an rwl script can call and use operating system commands; shows how SQL can be dynamically generated in a more complex way than ampersand replacement. 
+* [ociping.rwl](https://github.com/oracle/rwloadsim/blob/master/public/ociping.rwl) has an advanced example of conditional compilation; shows how multiple threads can be used.
+* [awrdump.rwl](https://github.com/oracle/rwloadsim/blob/master/public/awrdump.rwl) shows how PL/SQL can be called as an interface to the API of Oracle Cloud Infrastructure
