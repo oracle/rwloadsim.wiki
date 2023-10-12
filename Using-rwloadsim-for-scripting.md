@@ -102,6 +102,7 @@ Oracle Database 23c Enterprise Edition Release 23.0.0.0.0 - Production
 The next example is very similar and is included to show a few other important features of rwloadsim:
 * You can declare procedures that take arguments and possibly has local variables. See [the procedure declaration rwlman page](https://oracle.github.io/rwloadsim/refman/proceduredeclaration.html) for details.
 * There is a $longoption:file-count=1 directive to cause all but the first argument to be taken as positional arguments.
+
 The code of this is:
 ```
 # Show all employees in departments given on command line
@@ -175,6 +176,7 @@ The next examples shows a few other important features of rwloadsim:
 * For loops can loop over a list of values or over a sequence of values
 * SQL statement can be made dynamic by the use of ampersand replacement similar to how sqlplus does it. Note that this needs to be explicitly enabled via a directive.
 * All SQL being executed can be logged to a file
+
 The first example shows how you can create a simple script that truncates a set of named tables:
 ```
 $ampersand:on
