@@ -179,7 +179,7 @@ The next examples shows a few other important features of rwloadsim:
 
 The first example shows how you can create a simple script that truncates a set of named tables:
 ```
-$ampersand:on
+$ampersand:on # enable & similar to sqlplus
 string tablename;
 for tablename := "table1", "tableabc", "tablethree", "lasttable"
 loop
