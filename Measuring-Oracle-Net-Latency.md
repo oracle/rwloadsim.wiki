@@ -79,6 +79,8 @@ The time to establish connection, do OCIPing and query is output.
 ## Download
 Both tools are available in a single .tgz file that can be downloaded from https://github.com/oracle/rwloadsim/releases/latest, where you should get a file such as generated-linux-x86_64-bin-3.0.5.tgz (the actual name will depend on which release is the latest).  The file contains the two tools in addition to a few more, which can be put anywhere on the application server or client system from where you want to measure the latency. It is suggested that the binaries are put somewhere in your PATH.  An Oracle 19 (or newer) client environment and Oracle Linux 7 (or other distribution with glibc 2.14 or newer) is required.  If you are using an older systems, use the file with a name like generated-11-linux-x86_64-bin-3.0.5.tgz, which only requires Oracle 11 and glibc 2.7.
 
+If your system does not already have an Oracle Client, it is recommended that you install [Oracle Instant Client](https://www.oracle.com/database/technologies/instant-client/downloads.html).
+
 ## Using the full installation
 If you are using the full installation of rwloadsim in stead of the simple download of the stand-alone binaries, the commands are also available although they are shell scripts rather than binaries. The call is the same such as:
 ```
