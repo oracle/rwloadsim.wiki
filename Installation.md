@@ -1,6 +1,6 @@
 A standard installation of the RWP*Load Simulator is quite simple:
 
-* Install an appropriate version of [Oracle Instant Client](https://www.oracle.com/database/technologies/instant-client/downloads.html). At present (2024), version 21 is recommended.
+* If you do not already have an Oracle installation, install an appropriate version of [Oracle Instant Client](https://www.oracle.com/database/technologies/instant-client/downloads.html). At present (2024), version 21 is recommended.
 * Download the latest full release of the software from [GitHub releases](https://github.com/oracle/rwloadsim/releases).
 * Unpack the release (typically named something like rwloadsim-linux-x86_64-bin-NNN.tgz) into an empty directory.
 * Set environment variables LD_LIBRARY_PATH and PATH appropriately.
