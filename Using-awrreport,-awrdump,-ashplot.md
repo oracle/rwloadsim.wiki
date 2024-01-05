@@ -223,6 +223,6 @@ which shows the date/time range for the online, in-memory data. You will need to
 ```
 ashplot -l username/{password}@//hostname/service --fromtime=2024.01.05T15:33 --output-image=apsampl
 ```
-which will create two image files, apsampl.svg and apsampl.png.
+which will create two image files, apsampl.svg and apsampl.png being shown here:
 
 ![apsampl](https://github.com/oracle/rwloadsim/assets/27345336/dd89f392-a632-4762-8240-6ba441dcd65f)
