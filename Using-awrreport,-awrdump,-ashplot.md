@@ -206,4 +206,21 @@ The Active Session History data is available in two places: There is historic da
 
 To plot historic data, you should initially use awrreport as described above to identify a period of interest, and then use ashplot with the --dbid option in addition to --fromtime and possibly --totime. Without the latter, all data starting at --fromtime will be plotted.
 
-To plot the online, in-memory data, do not specify --dbid
+To plot the online, in-memory data, do not specify --dbid.
+
+A sample usage is to initially just provide the credentials using the -l option, which may give you:
+
+```
+ashplot -l username/{password}@//hostname/service
+
+RWP*ASH Plot Release 3.1.0.30 Development on Fri, 05 Jan 2024 16:39:57 UTC
+Connected default database to:
+Oracle Database 19c EE Extreme Perf Release 19.0.0.0.0 - Production
+Data available between 2024.01.05T15:34 and 2024.01.05T16:39
+No output specified, nothing to do
+```
+which shows the date/time range for the online, in-memory data. You will need to tell how the output should be created using either of the --output option. If you have an X-11 environment with a correctly set DISPLAY, you can use --output-X, otherwise you one of the other --output options to create an svg-file, png-file or both.  The next call may therefore be
+```
+ashplot -l username/{password}@//hostname/service --fromtime=2024.01.05T15:33 --output-image=apsampl
+```
+which will create two image files, apsampl.svg and apsampl.png.
