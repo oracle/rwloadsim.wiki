@@ -1,13 +1,13 @@
 # Overview
-The two utilities, awrreport and awrdump, can be used to create awr reports in html or text format, or to create a dump (extract) of the awr repository. All that is required for them is the ability to connect to the database using an account with DBA privileges, typically named SYSTEM, ADMIN or PDBADMIN. They can therefore also be used with autonomous database.
+The three utilities, awrreport, awrdump, ashplot can be used to create awr or ash reports in html or text format, or create a dump (extract) of the awr repository, or to create a plot of ash. All that is required for them is the ability to connect to the database using an account with DBA privileges, typically named SYSTEM, ADMIN or PDBADMIN. They can therefore also be used with autonomous database.
 
-The utilities are included in the full distribution of rwloadsim, and as stand-alone binaries. In both cases, you will need an Oracle client distribution as well such as [Instant Client](https://www.oracle.com/database/technologies/instant-client/linux-x86-64-downloads.html); Basic Light is sufficient. It is recommended that you choose the latest version available, which can be retrieved directly via [this link for Basic Lite](https://download.oracle.com/otn_software/linux/instantclient/instantclient-basiclite-linuxx64.zip).
+The utilities are included in the full distribution of rwloadsim, and as stand-alone binaries. In both cases, you will need an Oracle client distribution as well such as [Instant Client](https://www.oracle.com/database/technologies/instant-client/linux-x86-64-downloads.html); Basic Light is sufficient. It is recommended that you choose the latest version available, which can be retrieved directly via [this link for Basic Lite](https://download.oracle.com/otn_software/linux/instantclient/instantclient-basiclite-linuxx64.zip). For the latter, ashplot, you also need to have gnuplot installed.
 
 # Installation
 You can either install the full rwloadsim distribution [as described here](https://oracle.github.io/rwloadsim/INSTALL.html)
 or you can install the simpler [stand alone binaries](https://github.com/oracle/rwloadsim/wiki/Installing-stand-alone-binaries). The former, full installation is suggested if you generally want to use the RWP*Load Simulator, the latter is suggested if you only are interested in the awrreport and awrdump utilities (in addition to ociping, connping and netthroughput that also are included).
 
-After installation, you have access to awrreport and awrdump, both will show a brief help if called with just a -h option as shown here
+After installation, you have access to awrreport, awrdump and ashplot and all will show a brief help if called with just a -h option as shown here
 
 ## awrreport options
 ```
@@ -48,10 +48,38 @@ If copy to a cloud bucket is wanted, provide all these
 --bucket=<bucket>         - the name of the bucket to where the dump is copied
 --copyonly                - do not create the dump, only copy an existing dumpfile or logfile
 ```
+## Ashplot option
+```
+RWP*ASH Plot Release 3.1.0.30 Development on Fri, 05 Jan 2024 15:01:25 UTC
+Create a plot of ash data as image file or using X-Windows
+-l usr/pwd@con                - required option providing database credentials
+--dbid=<N>                    - query dba_hist_active_sess_history in
+                                stead of gv$active_session_history
+--instance=<N>                - only include sessions in this instance
+--include-sys                 - Include sessions from SYS, default is
+                                to exclude SYS
+--fromtime=YYYY.MM.DDTHH24:MI - first timestamp to include in graph
+--totime=YYYY.MM.DDTHH24:MI   - last timestamp to include in graph
+--output-X                    - generate output as X-Windows image
+--output-png=<file.svg>       - create image file as png
+--output-svg=<file.svg>       - create image files as svg
+--svgmouse                    - embed svgmouse code in svg file
+--output-image=<file>         - create image files named file.svg
+                                and file.png
+--maxsessions=<N>             - Highest number of sessions to show
+                                on y-axis
+--w-pixels=<N>                - set the width in pixels
+--h-pixels=<N>                - set the height in pixels
+The following options are normally not used:
+--boxwidth=N                  - set boxwidth
+--ashplot-tempdir=<directory> - use directory for intermediate files
+--ashplot-debug               - output some debug, save tempdir
+```
 ## Complete manual pages
 You will find complete manual pages using rwlman if you are using the full installation of rwloadsim. If you are using the stand alone binaries, the manual pages can be found at:
 * [Man page for awrreport](https://oracle.github.io/rwloadsim/refman/awrreport.html)
 * [Man page for awrdump](https://oracle.github.io/rwloadsim/refman/awrdump.html)
+* [Man page for ashplot](https://oracle.github.io/rwloadsim/refman/ashplot.html)
 
 # Initial access to awr data
 You will need to have username, password and connect string that allows you to access your database as a DBA. In the following, this will be written username/{password}@database_tp which could be making a connection via a downloaded wallet for an autonomous database. To see which awr repositories are available, use awrreport with only credentials and no other options:
