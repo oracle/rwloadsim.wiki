@@ -6,10 +6,7 @@ This is exactly where the RWP*Load Simulator fits well into your existing habits
 This page take you through a set of cases from the simple to the complex.
 
 ## Install rwloadsim for scripting use
-When the RWP*Load Simulator is being used purely for scripting, the installation is straight forward. It is available for 64 bit Linux on X86 and ARM:
-* Get an appropriate version of [Oracle Instant Client](https://www.oracle.com/database/technologies/instant-client/downloads.html). Version 19 or 21 is recommended.
-* Download the complete rwloadsim binaries from [github releases.](https://github.com/oracle/rwloadsim/releases)
-* Follow the instructions at [INSTALL.html](https://oracle.github.io/rwloadsim/INSTALL.html); a repository database is _not_ required unless you also want to use rwloadsim for actual workload simulation.
+When the RWP*Load Simulator is being used purely for scripting, the installation is straight forward as described (at the installation wiki)[https://github.com/oracle/rwloadsim/wiki/Installation]
 
 ## General comments about rwl scripts
 An rwl script will typically need to deal connections to a single database schema at a time, and the actual username, password and connect string should be provided when the script is executed. The -l (--default-database) is used for exactly that purpose and if you have an rwl script in a file called myscript.rwl, you can therefore execute
