@@ -9,4 +9,4 @@ To install these stand alone binaries on Linux, follow these steps:
 * If you have the ability to do so, you can very well put both instant client and the the stand alone binaries into directories that are shared to multiple systems e.g. via NFS.
 * An Oracle 19 (or newer) client environment and Oracle Linux 7 (or other distribution with glibc 2.14 or newer) is required. If you are using an older systems, use the file with a name like generated-11-linux-x86_64-bin-3.1.2.tgz, which only requires Oracle 11 and glibc 2.7. In that file, the executables are called ociping11 etc. as they are compiled and linked in an Oracle Client version 11.2.
 
-On Microsoft Windows, you will similarly need to have an Oracle Instant Client environment release 19 or newer.
+On Microsoft Windows, you will similarly need to have an Oracle Instant Client environment release 19 or newer. See the [Windows Installation wiki](https://github.com/oracle/rwloadsim/wiki/Installation-on-Microsoft-Windows) for details.
