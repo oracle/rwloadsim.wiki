@@ -1,4 +1,4 @@
-Unless you have an existing Oracle installation, install the 64 bit version of [https://www.oracle.com/database/technologies/instant-client/winx64-64-downloads.html](https://www.oracle.com/database/technologies/instant-client/winx64-64-downloads.html). You must use version 19 or later. After install, make sure your PATH includes the top directory of your Instant Client installation.
+Unless you have an existing Oracle installation, install the 64 bit version of [Instant Client for Microsoft Windows](https://www.oracle.com/database/technologies/instant-client/winx64-64-downloads.html). You must use version 19 or later. After install, make sure your PATH includes the top directory of your Instant Client installation. Also, if you do not already have the Microsoft Visual C redistributable, as explained on the Instant Client for Windows page. It is suggested that you make sure you can use sqlplus before using rwloadsim.
 
 As for Linux, there are two different downloads available: A full installation to be used if you want to run your own rwl programs, and a version that only contains a set of generated executables such as ociping.
 
