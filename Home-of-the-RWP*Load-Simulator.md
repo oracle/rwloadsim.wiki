@@ -3,7 +3,7 @@ To get a brief description of what rwloadsim is, click [this wiki page](https://
 
 The latest release 3.1.2 can be [downloaded here](https://github.com/oracle/rwloadsim/releases/tag/v3.1.2). If you have
 used a previous version see [NEWS31.md](https://github.com/oracle/rwloadsim/blob/master/docs/NEWS31.md) for a brief overview
-of the update or [CHANGELOG.md](https://github.com/oracle/rwloadsim/blob/3.1.0/CHANGELOG.md) for all details.
+of the update or [CHANGELOG.md](https://github.com/oracle/rwloadsim/blob/3.1.2/CHANGELOG.md) for all details.
 
 To get quickly up and running with the complete tool, follow the [installation wiki](https://github.com/oracle/rwloadsim/wiki/Installation).
 
