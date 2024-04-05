@@ -7,6 +7,10 @@ of the update or [CHANGELOG.md](https://github.com/oracle/rwloadsim/blob/3.1.2/C
 
 To get quickly up and running with the complete tool, follow the installation links on the right for either Linux or Windows.
 
+## Using the standard OLTP workload.
+
+Please follow the instructions at [OLTP.md](https://github.com/oracle/rwloadsim/blob/master/docs/OLTP.md) to quickly get the OLTP workload up and running.
+
 ## Utilities included with the RWP*Load Simulator
 A handful of utilities written as rwloadsim scripts are included with the RWP*Load Simulator. They are part of the full installation,
 but can alternatively be downloaded complete stand-alone, ready to put somewhere in your PATH [as described on this wiki page.](https://github.com/oracle/rwloadsim/wiki/Installing-stand-alone-binaries)
