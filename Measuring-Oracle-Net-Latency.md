@@ -1,6 +1,8 @@
 ## Background
 The Oracle Net latency is often an important factor for applications that are "chatty", which typically means they are executing many, simple SQL statements such as simple queries or DML with just few rows.  The tnsping tool that is available in most Oracle installations provides information about the availability of the tns listener, but the actual values reported by it are not representative of the actual time to do an Oracle Net roundtrip between an application server and a database.  As part of the [RWP*Load Simulator](https://oracle.github.io/rwloadsim/), there are two tools that properly measure the latency - or roundtrip time - between an application server and a database. In addition to being part of the complete RWP*Load Simulator, these tools are also available completely stand-alone.
 
+If you have access to Oracle Support, [MOS Note 3008087.1](https://support.oracle.com/knowledge/Oracle%20Cloud/3008087_1.html) gives more information.
+
 ## The ociping tool
 The ociping tools makes one log on to a database , and then runs [OCIPing()](https://docs.oracle.com/en/database/oracle/oracle-database/21/lnoci/miscellaneous-functions.html#GUID-033BF96D-D88D-4F18-909A-3AB7C2F6C70F) once per second for some period, showing the time for each roundtrip. The output is somewhat similar to the standard Linux 'ping' utility. By default, the tool runs for 60 seconds, and at completion, the average and standard deviation is shown. This tool is good in "stable" environments with little latency variation and has the benefit of showing lots of OCIPing on a single database connection.
 
