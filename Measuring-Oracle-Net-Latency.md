@@ -6,10 +6,10 @@ If you have access to Oracle Support, [MOS Note 3008087.1](https://support.oracl
 ## The ociping tool
 The ociping tools makes one log on to a database , and then runs [OCIPing()](https://docs.oracle.com/en/database/oracle/oracle-database/21/lnoci/miscellaneous-functions.html#GUID-033BF96D-D88D-4F18-909A-3AB7C2F6C70F) once per second for some period, showing the time for each roundtrip. The output is somewhat similar to the standard Linux 'ping' utility. By default, the tool runs for 60 seconds, and at completion, the average and standard deviation is shown. This tool is good in "stable" environments with little latency variation and has the benefit of showing lots of OCIPing on a single database connection.
 
-A sample call and output is:
+A sample call using a URL style connect string and output is:
 
 ```
-ociping -l username/{password}@//host/machine --period=10
+ociping -l username/{password}@//host/service --period=10
 
 RWP*OCIPing Release 3.0.2.2 Production on Thu, 11 Aug 2022 09:50:37 UTC
 Connected default database to:
@@ -32,7 +32,7 @@ You can do the same if you have the full installation of rwloadsim.
 ## The connping tool
 The connping tool has a few differences to the ociping tool, most importantly that it does not only establish one database connection initially, in stead it will establish a new database connection every second and subsequently use that database connection to perform the OCIPing() call. Additionally, it will also execute a very simple 'select 1 from dual' query.  The time to do all three: Logon to the database, do OCIPing() and do the query is output. By default, connping runs for 60 seconds and it shows the averages and standard deviation of all three at the end.
 
-A sample call and output is:
+A sample call in this case using an alias from tnsnames.ora and output is:
 
 ```
 connping -l username/{password}@tnsalias --period=10
