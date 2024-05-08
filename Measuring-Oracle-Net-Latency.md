@@ -11,20 +11,20 @@ A sample call using a URL style connect string and the resulting output is:
 ```
 ociping -l username/{password}@//host/service --period=10
 
-RWP*OCIPing Release 3.0.2.2 Production on Thu, 11 Aug 2022 09:50:37 UTC
+RWP*OCIPing Release 3.1.2.0 Production on Wed, 08 May 2024 12:57:32 UTC
 Connected default database to:
 Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
-0.450 0.0
-0.502 1.0
-0.669 2.0
-0.473 3.0
-0.494 4.0
-0.502 5.0
-0.514 6.0
-0.443 7.0
-0.742 8.0
-0.463 9.0
-ociping mean=0.525 stddev=0.094
+0.322 0.0
+0.286 1.0
+0.307 2.0
+0.313 3.0
+0.331 4.0
+0.284 5.0
+0.294 6.0
+0.292 7.0
+0.318 8.0
+0.314 9.0
+ociping (ms) mean=0.306, stddev=0.015, min=0.284, max=0.331
 ```
 You can do the same if you have the full installation of rwloadsim.
 
