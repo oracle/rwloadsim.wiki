@@ -230,8 +230,11 @@ which will create two image files, apsampl.svg and apsampl.png being shown here:
 
 ![apsampl](https://github.com/oracle/rwloadsim/assets/27345336/dd89f392-a632-4762-8240-6ba441dcd65f)
 
+## Running output of live ash data
 You can also use ashplot to generate a running graph using gnuplot with output using either X11 or MS Windows.
 To do so, provide --autoupdate=N where N is the interval in seconds between updates.
 By default, this implies --output-X; if you are on Microsoft Windows, you additionally need --output-Windows.
+By default, --fromminutes=5 will be in effect implying the last 5 minutes of ash data will be shown.
 The running graph will terminate after 1 hour unless stopped by ctrl-c or a different runtime is set
 using --maxautoupdate.
+Several options, including --dbid, --fromtime, --totime are unavailable when using --autoupdate.
