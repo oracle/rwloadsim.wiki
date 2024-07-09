@@ -60,7 +60,10 @@ Create a plot of ash data as image file or using X-Windows
                                 to exclude SYS
 --fromtime=YYYY.MM.DDTHH24:MI - first timestamp to include in graph
 --totime=YYYY.MM.DDTHH24:MI   - last timestamp to include in graph
+--autoupdate=<N>              - output updated graph every N seconds
+--maxautoupdate=<N>           - stop autoupdate after this many seconds (3600)
 --output-X                    - generate output as X-Windows image
+--output-Windows              - generate output as MS Windows image
 --output-png=<file.svg>       - create image file as png
 --output-svg=<file.svg>       - create image files as svg
 --svgmouse                    - embed svgmouse code in svg file
@@ -226,3 +229,9 @@ ashplot -l username/{password}@//hostname/service --fromtime=2024.01.05T15:33 --
 which will create two image files, apsampl.svg and apsampl.png being shown here:
 
 ![apsampl](https://github.com/oracle/rwloadsim/assets/27345336/dd89f392-a632-4762-8240-6ba441dcd65f)
+
+You can also use ashplot to generate a running graph using gnuplot with output using either X11 or MS Windows.
+To do so, provide --autoupdate=N where N is the interval in seconds between updates.
+By default, this implies --output-X; if you are on Microsoft Windows, you additionally need --output-Windows.
+The running graph will terminate after 1 hour unless stopped by ctrl-c or a different runtime is set
+using --maxautoupdate.
