@@ -1,4 +1,4 @@
-If your only interest is to execute some of the standard .rwl utilities such as ociping or awrdump, you can perform a very simple installation using a .tgz files with _Stand Alone_ binaries. These only allow calling those specific utilities and do not allow you to run the complete rwloadsim and therefore not to create any rwl scripts yourself. 
+If your only interest is to execute some of the standard .rwl utilities such as ociping or awrdump, you can perform a very simple installation using a .tgz files with generated _Stand Alone_ binaries. These only allow calling those specific utilities and do not allow you to run the complete rwloadsim and therefore not to create any rwl scripts yourself. 
 
 To install these stand alone binaries on Linux, follow these steps:
 
