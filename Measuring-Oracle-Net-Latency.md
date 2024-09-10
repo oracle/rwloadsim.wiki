@@ -81,6 +81,8 @@ Both tools are available in a single .tgz file for Linux or .zip for file for Mi
 
 If your system does not already have an Oracle Client, you need to install one, and it is recommended that you install release 19 or newer of [Oracle Instant Client](https://www.oracle.com/database/technologies/instant-client/downloads.html).
 
+On some Linux distributions, you may have libnsl.so and/or libaio.so missing. There are details about this at [these general installation instructions](https://oracle.github.io/rwloadsim/INSTALL.html) where you will need to scroll down to the section on Missing Libraries.
+
 For download and installation on Microsoft Windows, please see [this wiki page](https://github.com/oracle/rwloadsim/wiki/Installation-on-Microsoft-Windows).
 
 ## Using the full installation
