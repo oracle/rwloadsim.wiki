@@ -146,7 +146,7 @@ end if;
 # loop through all arguments
 while $#
 loop
-  showemps($1);
+  showemps $1;
   shift;
 end loop;
 ```
