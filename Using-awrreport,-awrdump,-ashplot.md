@@ -5,7 +5,7 @@ The utilities are included in the full distribution of rwloadsim, and as stand-a
 
 # Installation
 You can either install the full rwloadsim distribution [as described here](https://oracle.github.io/rwloadsim/INSTALL.html)
-or you can install the simpler [stand alone binaries](https://github.com/oracle/rwloadsim/wiki/Installing-stand-alone-binaries). The former, full installation is suggested if you generally want to use the RWP*Load Simulator, the latter is suggested if you only are interested in the awrreport and awrdump utilities (in addition to ociping, connping and netthroughput that also are included).
+or you can install the simpler [stand alone binaries](https://github.com/oracle/rwloadsim/wiki/Installing-generated-stand-alone-binaries). The former, full installation is suggested if you generally want to use the RWP*Load Simulator, the latter is suggested if you only are interested in the awrreport and awrdump utilities (in addition to ociping, connping and netthroughput that also are included).
 
 After installation, you have access to awrreport, awrdump and ashplot and all will show a brief help if called with just a -h option as shown here
 
