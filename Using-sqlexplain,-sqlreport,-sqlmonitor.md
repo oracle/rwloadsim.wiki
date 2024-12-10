@@ -36,3 +36,43 @@ Plan hash value: 2823379118
 --------------------------------------------------------------------------------------
 ```
 Rather than providing sql_id, you can provide --sessionid and possibly --instance in which case the sql_id will be taken from v$session respectively gv$session.
+
+## sqlreport
+The sqlreport utility creates a sql report by calling dbms_sql_tune.report_sql_detail and writes the report to a html file which by default is named after the sql_id. Using the --help option, it shows the options:
+```
+RWP*SQL Report Release 3.2.0.1 Production on Tue, 10 Dec 2024 14:21:29 UTC
+Create a sql report by calling dbms_sqltune.report_sql_detail
+-l usr/pwd@con           : required option to give database logon
+sqlid                    : exactly one sqlid must be given
+--output-file=filename   : write to filename in stead of sqlid.html
+--output-directory=
+   directory             : put file in directory in stead of current
+```
+The -l option and sql_id are required and you typically need to make sure the generated output file is made available to be seen via a browser. A sample call is the following, where it is assumed that the directory /var/www/html/sqlreports exists and is exposed via a http daemon:
+```
+sqlreport -l username{password}@//hostname/service 8cwr9vd6bssf9 --output-directory=/var/www/html/sqlreports
+
+RWP*SQL Report Release 3.2.0.1 Production on Tue, 10 Dec 2024 14:23:17 UTC
+Connected default database to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Wrote 56KiB to /var/www/html/sqlreports/8cwr9vd6bssf9.html
+```
+## sqlmonitor
+The sqlmonitor utility is similar to sqlreport, except it generates html output from calling dbms_sql_monitor.report_sql_monitor. Using the --help option:
+```
+RWP*SQL Monitor Release 3.2.0.1 Production on Tue, 10 Dec 2024 14:34:34 UTC
+Create a sql monitor by calling dbms_sql_monitor.report_sql_monitor
+-l usr/pwd@con           : required option to give database logon
+sqlid                    : exactly one sqlid must be given
+--sql-exec-id=N          : provide sql_exec_id
+--sql-exec-start=
+   YYYY.MM.DDTHH24:MI:SS : provide sql_exec_start
+--sql-plan-hash-value=N  : provide sql_plan_hash_value
+--con-name=con-name      : provide con_name
+--output-file=filename   : write to filename in stead of sqlid.html
+--output-directory=
+   directory             : put file in directory in stead of current
+```
+you can see that you can potentially control which of many actual sql monitor reports you want included. Otherwise, it is called like the sqlreport utility is.
+## Download
+The utilities are included in both the full download of rwloadsim, and as stand alone generated executables. 
