@@ -75,7 +75,7 @@ sqlid                    : exactly one sqlid must be given
 ```
 you can see that you can potentially control which of many actual sql monitor reports you want included. Otherwise, it is called like the sqlreport utility is.
 ## Download
-The utilities are included in both (the full download)[https://github.com/oracle/rwloadsim/wiki/Installation-on-Linux] of rwloadsim, and as stand alone (generated executables)[https://github.com/oracle/rwloadsim/wiki/Installing-generated-stand-alone-binaries]. It is recommended that you use the full installation.
+The utilities are included in both [the full download](https://github.com/oracle/rwloadsim/wiki/Installation-on-Linux) of rwloadsim, and as stand alone [generated executables](https://github.com/oracle/rwloadsim/wiki/Installing-generated-stand-alone-binaries). It is recommended that you use the full installation, and the utilities do not require a repository database.
 ## Reference manual
 The reference manual to the utilities are available in the full download using rwlman or online at
 * https://oracle.github.io/rwloadsim/refman/sqlexplain.html
