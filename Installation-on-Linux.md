@@ -8,7 +8,7 @@ A standard installation of the full RWP*Load Simulator is done using these steps
 * Adjust the PATH environment such that it includes the bin directory of your unpacked distribution file.
 * Make sure you can run `rwloadsim --version`. If you get errors about missing libraries, please see [INSTALL.html](https://oracle.github.io/rwloadsim/INSTALL.html).
 * For all practical purposes, you also need gnuplot, which should be installed using your Linux distribution's install tool. For Oracle Linux, it can be installed using `sudo yum install gnuplot`
-* If your goal is to use the standard tools such as ociping, sqlexplain, etc or to use rwloadsim as a scripting tool, the install is now complete as you do not need a repository.
+* If your goal is to use the standard tools such as ociping, sqlexplain, etc or to use rwloadsim as a scripting tool, the install is now complete as you do not need a repository and you can skip the remaining steps.
 * If you are going to run any real simulation, including the standard oltp workload, you need a repository schema.
 * To run the standard oltp workload, you need ability to write files such that they are made available for browsing.
 * Note that if you upgrade from a previous version, several versions include updates to the repository, and that these updates are not cumulative. As an example, if your current version is 3.1.2, and you upgrade to 3.2.0, you need to run rwl313.sql and rwl320.sql logged in as sqlplus to your repository. You subsequently need to recreate all views by running rwlviews.sql.
