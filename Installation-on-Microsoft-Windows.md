@@ -6,4 +6,4 @@ The full installation is named something like rwloadsim-Windows-x86_64-bin-3.1.2
 
 If you only are interested in the generated execuables, the download is named something like generated-Windows-x86_64-bin-3.1.2.zip, which you can unzip to any directory you prefer. The exectables can be called directly from the directory or you can decide to include the directory in PATH.
 
-If you are going to run actual simulations, you will need a repository database just like when running on Linux.
+If you are going to run actual simulations, you will need a repository database just like when running on Linux. However, do note that the standard oltp workload is _not_ available on Microsoft Windows.
