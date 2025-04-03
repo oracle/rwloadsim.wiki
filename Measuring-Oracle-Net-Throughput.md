@@ -8,13 +8,16 @@ The netthroughput tool measures _download_ (database to client) throughput by ex
 * Each row returned is close to 16kB in size.
 * Although not guaranteed random, each row is different from the previous and has a high entropy.
 * The array interface is used receiving a total of 64 rows or close to 1MB.
+
 For measuring _upload_ throughput, the following is used:
 * A query returning one simple row, but designed to _require_ about 100kB from the client side via bind variables.
 * The bind variables are filled with high entry data.
+
 In both cases, the following is assumed:
 * The database time (purely CPU) is small compared to the network time such that the network time dominates.
 * The process is repeated to have sufficient data to give a reasonable average estimate of actual throughput.
 * One or more concurrent streams, each with their own database connection, are executed.
+
 The goal of this approach is to ensure network traffic dominates such that calculations of the transfer speed can be expected to truly represent Oracle Net throughput. The (almost) random and high entropy nature of the data should also ensure no or only little compression takes place.
 
 To use the tool, credentials to connect to the database (username, password, connect string) are needed, and if these allow queries to v$ views, the results will include values based on physical byte counts. Otherwise, only ability to connect to the database is needed and no schema objects are created or used.
