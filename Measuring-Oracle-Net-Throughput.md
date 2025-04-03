@@ -10,8 +10,8 @@ The netthroughput tool measures _download_ (database to client) throughput by ex
 * The array interface is used receiving a total of 64 rows or close to 1MB.
 
 For measuring _upload_ throughput, the following is used:
-* A query returning one simple row, but designed to _require_ about 100kB from the client side via bind variables.
-* The bind variables are filled with high entry data.
+* A query returning a short, simple row, but designed to _require_ about 100kB from the client side via bind variables.
+* The bind variables are filled with high entropy data.
 
 In both cases, the following is assumed:
 * The database time (purely CPU) is small compared to the network time such that the network time dominates.
