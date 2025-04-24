@@ -2,6 +2,45 @@ The ocp utility is modelled over the scp utility and it can be used to copy a fi
 
 In addition to copying to/from your local system from where you execute the ocp command, you can copy files between an Autonomous Database and a cloud bucket.
 
+## Copy between the database and your local file system
+
+In order to copy a file in either direction between your local file system and a database directory, a helper package must be installed in the database. It is recommended to perform the installation as a DBA as that will make the package available to all users. It can alternatively be installed for a non-DBA in which case only that user has access to it.
+
+### Preparing the database
+
+To prepare the database by installing the rwl_ocp package, call ocp with the -l option to connect to the database and the --create-ocp option to install the package.
+A sample call and output is:
+
+```ocp -l admin/{password}@//sample_tp --create-ocp
+
+RWP*OCP Release 3.2.1.0 Production on Thu, 24 Apr 2025 09:05:32 UTC
+Connected default database to:
+Oracle Database 21c Enterprise Edition Release 21.0.0.0.0 - Production
+Package rwl_ocp created
+Public synonym rwl_ocp created and granted```
+
+This needs to be done only once per database.
+
+### List available database directories
+
+To list the database directories that are available to some database user (not necessarily a DBA), call ocp with the --directories option. 
+A sample call and output is:
+
+```
+ ocp -l pdbadmin/{password}@//server/host --directories
+
+RWP*OCP Release 3.2.1.0 Production on Thu, 24 Apr 2025 09:13:41 UTC
+Connected default database to:
+Oracle Database 21c Enterprise Edition Release 21.0.0.0.0 - Production
+directory                      path
+------------------------------ ----
+RWLTEMP                        /tmp
+TMP                            /tmp
+ORACLE_BASE                    /scratch/bengsig/app
+ORACLE_HOME                    /scratch/bengsig/oh2116h
+DATA_PUMP_DIR                  /scratch/bengsig/app/admin/r2116/dpdump/27FD17E4953A
+```
+
 ## Preparing upload to an Oracle Cloud Infrastructure bucket
 If your database is an autonomous database in Oracle Cloud, you do not have access to directories on the database server, including the DATA_PUMP_DIR above. To make the dump accessible it must therefore first be uploaded to a bucket in your region and tenancy. To do this, there is some preparation that must be done for your tenancy, user and region, which involves these steps:
 
