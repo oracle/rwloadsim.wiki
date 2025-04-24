@@ -42,6 +42,68 @@ ORACLE_BASE                    /scratch/bengsig/app
 ORACLE_HOME                    /scratch/bengsig/oh2116h
 DATA_PUMP_DIR                  /scratch/bengsig/app/admin/r2116/dpdump/27FD17E4953A
 ```
+### Copy a file from local file system to the database
+
+To copy a local file to the database, provide the source as a file name (possibly with a directory part)
+and the destination in the format DIRECTORY:file, where the part after the : can be omitted.
+If omitted the file will be named after the source file. 
+Note that ocp will not overwrite an existing destination file unless the --overwrite option is given.
+A sample call and output is:
+
+```
+ocp -l pdbadmin/{password}@//server/host /tmp/file.txt TMP:
+
+RWP*OCP Release 3.2.1.0 Production on Thu, 24 Apr 2025 09:23:39 UTC
+Connected default database to:
+Oracle Database 21c Enterprise Edition Release 21.0.0.0.0 - Production
+Copying '/tmp/file.txt' to 'TMP:file.txt'
+```
+
+### Copy a from a database directory to the local file system
+
+The command to copy from the database to the local file system is like the previous one, except it is the source file that has the
+DIRECTORY:file format. 
+The destination can be a directory, a file possibly including directory parts or it can be empty in which case the current directory is used.
+As in the opposite direction, the --overwrite option is necessary to overwrite an already existing destination file.
+A sample call and output is:
+
+```
+ocp -l pdbadmin/{password}@//server/host --overwrite TMP:file.txt /tmp
+
+RWP*OCP Release 3.2.1.0 Production on Thu, 24 Apr 2025 09:30:21 UTC
+Connected default database to:
+Oracle Database 21c Enterprise Edition Release 21.0.0.0.0 - Production
+Copying 'TMP:file.txt' to '/tmp/file.txt'
+```
+
+### Listing the contents of a database directory
+If your database is an Autonomous Database, you can list the contents of a database directory using the --list-directory option:
+
+```
+ocp -l $(oltpconnect -A) --list-directory=DATA_PUMP_DIR
+
+RWP*OCP Release 3.2.0.17 Development on Thu, 24 Apr 2025 09:48:57 UTC
+Connected default database to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Contents of database directory 'DATA_PUMP_DIR'
+      bytes       last modified file name
+   10297344 2021.03.08 10:04:04 automl_metamodels.dmp
+        358 2021.03.08 10:04:04 load_OML4PY_70498.log
+       7594 2021.03.08 10:05:53 OML4PY_IMPORT_70500.log
+       1302 2022.01.06 18:02:29 SYS_TEMP_4FDA1D5BD_F3944CA3_330931.log
+       1302 2022.01.06 18:03:29 SYS_TEMP_4FDA1D5BD_F3944CA3_330911.log
+     611420 2022.03.17 07:34:57 OML4SQL Classification XGBoost - OLD.json
+       1300 2022.03.17 07:38:29 SYS_TEMP_1FD9D731A_D81E5FC2_32494.log
+       1302 2022.04.28 06:06:25 SYS_TEMP_1FDA1A2ED_72818156_161612.log
+       1300 2022.08.19 08:12:50 SYS_TEMP_0FDA02B8A_8B8A9E6B_32871.log
+        731 2022.11.16 00:14:21 SYS_TEMP_1FDA1937B_23E3327D_17650.log
+   36679680 2022.11.22 14:31:42 2286054548_97090_97097.dmp
+     147050 2022.11.22 14:31:47 2286054548_97090_97097.log
+   33013760 2022.11.22 14:41:50 2286054548_97093_97097.dmp
+     147050 2022.11.22 14:41:55 2286054548_97093_97097.log
+  139440128 2022.11.22 14:46:39 bkedump.dmp
+     147035 2022.11.22 14:46:43 bkedump.log
+```
 
 ## Preparing upload to an Oracle Cloud Infrastructure bucket
 If your database is an autonomous database in Oracle Cloud, you do not have access to directories on the database server, including the DATA_PUMP_DIR above. To make the dump accessible it must therefore first be uploaded to a bucket in your region and tenancy. To do this, there is some preparation that must be done for your tenancy, user and region, which involves these steps:
