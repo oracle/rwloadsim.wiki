@@ -1,7 +1,7 @@
-## Background
+# Background
 The Oracle Net latency is often an important factor for applications that are "chatty", which typically means they are executing many, simple SQL statements such as simple queries or DML with just few rows.  The tnsping tool that is available in most Oracle installations provides information about the availability of the tns listener, but the actual values reported by it are not representative of the actual time to do an Oracle Net roundtrip between an application server and a database.  As part of the [RWP*Load Simulator](https://oracle.github.io/rwloadsim/), there are two tools that properly measure the latency - or roundtrip time - between an application server and a database. In addition to being part of the complete RWP*Load Simulator, these tools are also available completely stand-alone.
 
-## The ociping tool
+# The ociping tool
 The ociping tools makes one log on to a database , and then runs [OCIPing()](https://docs.oracle.com/en/database/oracle/oracle-database/21/lnoci/miscellaneous-functions.html#GUID-033BF96D-D88D-4F18-909A-3AB7C2F6C70F) once per second for some period, showing the time for each roundtrip. The output is somewhat similar to the standard Linux 'ping' utility. By default, the tool runs for 60 seconds, and at completion, the average and standard deviation is shown. This tool is good in "stable" environments with little latency variation and has the benefit of showing lots of OCIPing on a single database connection.
 
 A sample call using a URL style connect string and the resulting output is:
@@ -26,8 +26,7 @@ ociping (ms) mean=0.306, stddev=0.015, min=0.284, max=0.331
 ```
 You can do the same if you have the full installation of rwloadsim.
 
-
-## The connping tool
+# The connping tool
 The connping tool has a few differences to the ociping tool, most importantly that it does not only establish one database connection initially, in stead it will establish a new database connection every second and subsequently use that database connection to perform the OCIPing() call. Additionally, it will also execute a very simple 'select 1 from dual' query.  The time to do all three: Logon to the database, do OCIPing() and do the query is output. By default, connping runs for 60 seconds and it shows the averages and standard deviation of all three at the end.
 
 A sample call in this case using an alias from tnsnames.ora and the resulting output is:
@@ -81,7 +80,7 @@ The manual pages with the full documentation are available online at:
 * https://oracle.github.io/rwloadsim/refman/ociping.html
 * https://oracle.github.io/rwloadsim/refman/connping.html
 
-## Download
+# Download
 Both tools are available in a single .tgz file for Linux or .zip for file for Microsoft Windows. It can be downloaded from https://github.com/oracle/rwloadsim/releases/latest, where you should get a file such as generated-linux-x86_64-bin-3.1.2.tgz (the actual name will depend on which release is the latest).  The file contains the two tools in addition to a few more, which can be put anywhere on the application server or client system from where you want to measure the latency. It is suggested that the binaries are put somewhere in your PATH.  An Oracle 19 (or newer) client environment and Oracle Linux 7 (or other distribution with glibc 2.14 or newer) is required.  If you are using an older systems, use the file with a name like generated-11-linux-x86_64-bin-3.0.5.tgz, which only requires Oracle 11 and glibc 2.7. For Linux, there are files available for both x68_64 and aarch64 (ARM).
 
 If your system does not already have an Oracle Client, you need to install one. Please see [Installing generated stand alone binaries](https://github.com/oracle/rwloadsim/wiki/Installing-generated-stand-alone-binaries) for details.
@@ -90,7 +89,7 @@ On some Linux distributions, you may have libnsl.so and/or libaio.so missing. Th
 
 For download and installation on Microsoft Windows, please see [this wiki page](https://github.com/oracle/rwloadsim/wiki/Installation-on-Microsoft-Windows).
 
-## Using the full installation
+# Using the full installation
 If you are using the full installation of rwloadsim in stead of the simple download of the stand-alone binaries, the commands are also available although they are shell scripts rather than binaries. The call is the same such as:
 ```
 connping -l username/{password}@tnsalias --period=10
