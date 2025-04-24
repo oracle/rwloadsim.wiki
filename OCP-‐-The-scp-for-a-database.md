@@ -78,7 +78,6 @@ Copying 'TMP:file.txt' to '/tmp/file.txt'
 
 ### Listing the contents of a database directory
 If your database is an Autonomous Database, you can list the contents of a database directory using the --list-directory option:
-
 ```
 ocp -l $(oltpconnect -A) --list-directory=DATA_PUMP_DIR
 
@@ -87,29 +86,19 @@ Connected default database to:
 Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
 Contents of database directory 'DATA_PUMP_DIR'
       bytes       last modified file name
-   10297344 2021.03.08 10:04:04 automl_metamodels.dmp
-        358 2021.03.08 10:04:04 load_OML4PY_70498.log
-       7594 2021.03.08 10:05:53 OML4PY_IMPORT_70500.log
-       1302 2022.01.06 18:02:29 SYS_TEMP_4FDA1D5BD_F3944CA3_330931.log
-       1302 2022.01.06 18:03:29 SYS_TEMP_4FDA1D5BD_F3944CA3_330911.log
-     611420 2022.03.17 07:34:57 OML4SQL Classification XGBoost - OLD.json
-       1300 2022.03.17 07:38:29 SYS_TEMP_1FD9D731A_D81E5FC2_32494.log
-       1302 2022.04.28 06:06:25 SYS_TEMP_1FDA1A2ED_72818156_161612.log
-       1300 2022.08.19 08:12:50 SYS_TEMP_0FDA02B8A_8B8A9E6B_32871.log
-        731 2022.11.16 00:14:21 SYS_TEMP_1FDA1937B_23E3327D_17650.log
-   36679680 2022.11.22 14:31:42 2286054548_97090_97097.dmp
-     147050 2022.11.22 14:31:47 2286054548_97090_97097.log
-   33013760 2022.11.22 14:41:50 2286054548_97093_97097.dmp
-     147050 2022.11.22 14:41:55 2286054548_97093_97097.log
-  139440128 2022.11.22 14:46:39 bkedump.dmp
-     147035 2022.11.22 14:46:43 bkedump.log
+   36679680 2022.11.22 14:31:42 22_97090_97097.dmp
+     147050 2022.11.22 14:31:47 22_97090_97097.log
+  139440128 2025.01.22 14:46:39 bkedump.dmp
+     147035 2025.01.22 14:46:43 bkedump.log
 ```
+Note that at present, non Autonomous Databases do not have a way to list directory contents. If you can log in to the database server, you can get a listing there.
 
-## Preparing upload to an Oracle Cloud Infrastructure bucket
-If your database is an autonomous database in Oracle Cloud, you do not have access to directories on the database server, including the DATA_PUMP_DIR above. To make the dump accessible it must therefore first be uploaded to a bucket in your region and tenancy. To do this, there is some preparation that must be done for your tenancy, user and region, which involves these steps:
-
-## Creating Auth Token and adding it as credentials
-In order to copy an awr dump file from a database directory to a cloud bucket, you need to have an _Auth Token_. You may already have an one, which you can use to create the necessary cloud credential. 
+## Copy files between the database and a cloud bucket
+Databases in Oracle Cloud Infrastructure, in particular Autonomous Databases have a predefined set of directories and can access cloud storage in so called buckets. 
+The ocp command can be used to copy files in either direction between such a database and a cloud bucket. 
+In order to do so, there are a few necessary preparation steps that must be done once for each tenancy and cloud user:
+### Create and Auth Token and add it as credentials
+In order to copy an a file from a database directory to a cloud bucket, you need to have an _Auth Token_. You may already have an one, which you can use to create the necessary cloud credential. 
 
 If you do not have an Auth Token, you can create one from your cloud console: Go to your own user under Identity->Users and select the option to create an Auth Token. Note that you can only have very few Auth Tokens and that the token identifier (a string of some 20 random characters) _will only be displayed once_, so you need to save it safely.
 
@@ -124,21 +113,57 @@ begin
 end;
 ```
 where the password is the contents of the Auth Token and the username is your email address. If you have access to multiple autonomous databases in the same tenancy, you need to add the Auth Token by calling dbms_cloud.create_credentail once for each database.
-## Creating a bucket
+The same auth token should be added to every database.
+Note that the credential name given as the first argument to dbms_cloud.create_credential is given to the ocp command using the --credential option and that doing so implies ocp copies between the database and the cloud bucket.
+### Creating a bucket
 From your OCI console, go to the Object Storage and create a bucket. This step needs to be repeated for multiple regions, but the same bucket can very well be used for multiple databases in the same region.
-## Uploading the dump file to a bucket
-A bucket is identified by a total of four values: The name of your cloud tenancy, the name of the region, the name of the credential created in the previous step, and the actual bucket name. All these must be provided to awrdump in order to do the actual upload. A sample call to both create a dump and to upload it is:
+### Identifying a bucket to ocp and listing bucket contents
+A bucket is identified by two values: The credential name and a so called location URI.
+In most cases, however, the location URI is not provided directly but is created from three values: A region, a namespace and a bucket.
+These values must be given to ocp in addition to the -l option to log on to the database and a sample call (listing the bucket contents)
+therefore is:
 ```
-awrdump -l username/{password}@database_tp --dbid=2286054548 --begin-snap=96950 --end-snap=97047 \
-  --directory=DATA_PUMP_DIR \
-  --credential=credname --region=us-phoenix-1 \
-  --tenancy=mytenancy --bucket=awrbucket
-RWP*AWR Dump Repository Release 3.0.3.17 Development on Thu, 24 Nov 2022 11:01:42 UTC
+ocp -l admin/{password}@sample_tp --credential=credname --list-bucket \
+  --region=us-phoenix-1 --namespace=mytenancy --bucket=mybuck
+
+RWP*OCP Release 3.2.0.17 Development on Thu, 24 Apr 2025 13:12:04 UTC
 Connected default database to:
 Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
-Dump file 2286054548_96950_97047.dmp of size 140652544 (134.1MiB) found in directory DATA_PUMP_DIR
-Copying 2286054548_96950_97047.dmp to https://swiftobjectstorage.us-phoenix-1.oraclecloud.com/v1/mytenancy/awrbucket/2286054548_96950_97047.dmp
+Contents of cloud bucket at 'https://objectstorage.us-phoenix-1.oraclecloud.com/n/mytenancy/b/mybuck/o/'
+      bytes       last modified file name
+  252809216 2022.11.22 16:44:59 sample01.dmp
+ 3806724096 2022.11.24 11:30:30 sample-02.dmp
+      88100 2025.03.30 20:01:19 xyz.txt
 ```
-If you already have created the dump file and you just want to upload it to a bucket, add the --copyonly option which causes the first part with the actual dump creation to be skipped.
+In stead of the last three arguments, you could have given the full location URI as this call shows:
+```
+ocp -l admin/{password}@sample_tp --credential=credname --list-bucket\
+  --location-uri=https://objectstorage.us-phoenix-1.oraclecloud.com/n/mytenancy/b/mybuck/o/
+```
+### Copy a file between the database and the bucket
+If you provide exactly two arguments to ocp in addition to the arguments shown above, these two arguments are respectively
+the source and the destination file.
+One of these must be in the format DIRECTORY:filename and the other simply a file name and if the destination already exists
+you need to give the --overwrite option to do so.
+A sample copy from the database to the cloud bucket is:
+```
+ocp -l admin/{password}@sample_tp --credential=credname --list-bucket \
+  --region=us-phoenix-1 --namespace=mytenancy --bucket=mybuck \
+  DATA_PUMP_DIR:22_97090_97097.dmp mydump-90-97.dmp
 
-You can finally use the cloud console to identify the file and either download it or create a pre-authenticated URL for it.
+RWP*OCP Release 3.2.0.17 Development on Thu, 24 Apr 2025 13:24:59 UTC
+Connected default database to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Copying DATA_PUMP_DIR:22_97090_97097.dmp to https://objectstorage.us-phoenix-1.oraclecloud.com/n/mytenancy/b/mybuck/o/mydump-90-97.dmp
+```
+and a sample copy in the opposite direction is:
+```
+ocp -l admin/{password}@sample_tp --credential=credname --list-bucket \
+  --region=us-phoenix-1 --namespace=mytenancy --bucket=mybuck \
+  mydump-90-97.dmp DATA_PUMP_DIR:
+
+RWP*OCP Release 3.2.0.17 Development on Thu, 24 Apr 2025 13:24:59 UTC
+Connected default database to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Copying https://objectstorage.us-phoenix-1.oraclecloud.com/n/mytenancy/b/mybuck/o/mydump-90-97.dmp to DATA_PUMP_DIR:mydump-90-97.dmp
+```
