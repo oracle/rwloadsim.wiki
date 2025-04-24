@@ -1,14 +1,14 @@
-## Scripting using RWP*Load Simulator
+# Scripting using RWP*Load Simulator
 Whether your are a developer, a database administrator, performance engineer, or do some other work where you directly interact with the Oracle Database, you are likely to use standard tools like sqlplus or sqldeveloper as your daily routine. You may use such tools to execute SQL and/or PL/SQL, and you may frequently use the command like with a shell such as /bin/bash. Typing commands, typing SQL, and writing code or scripts are likely to be part of your routine.
 
 This is exactly where the RWP*Load Simulator fits well into your existing habits. In addition to its original design purpose of simulating load on an Oracle Database, it has also evolved to be a very useful scripting tool. You can think of it a bit as if you could write shell scripts that directly can execute SQL or PL/SQL, or as if PL/SQL could run on the client side. It effectively is a programming language that effectively combine typical scripting features of e.g. the shell with an ability to execute SQL.
 
 This page take you through a set of cases from the simple to the complex.
 
-## Install rwloadsim for scripting use
+# Install rwloadsim for scripting use
 When the RWP*Load Simulator is being used purely for scripting, the installation is straight forward as described [at the installation wiki](https://github.com/oracle/rwloadsim/wiki/Installation). A repository database is _not_ required.
 
-## General comments about rwl scripts
+# General comments about rwl scripts
 An rwl script will typically need to deal connections to a single database schema at a time, and the actual username, password and connect string should be provided when the script is executed. The -l (--default-database) is used for exactly that purpose and if you have an rwl script in a file called myscript.rwl, you can therefore execute
 ```
 rwloadsim -l username/{password}@connect myscript.rwl
@@ -36,7 +36,7 @@ rwloadsim -l username/{password}@connect myscript.rwl --xyz=42
 ```
 See the [useroption rwlman page](https://oracle.github.io/rwloadsim/refman/useroption.html) for details.
 
-## An EMP and DEPT example
+# An EMP and DEPT example
 The EMP and DEPT tables have been part of the Oracle distribution since the very early times. Although they have been replaced with far more appropriate test schemas, they are still extremely well known in the Oracle community. If you do not have these two tables in an existing schema, they can be found in your rwloadsim installation in the file test/testschema.sql. 
 
 Let us initially show a script, that takes a --deptno option on the command line and displays all employees in that department. Some important comments about this code is:
@@ -168,7 +168,7 @@ Oracle Database 23c Enterprise Edition Release 23.0.0.0.0 - Production
  7902       FORD 250.00   RESEARCH No Com
 no employees in department 42
 ```
-## A few DDL examples
+# A few DDL examples
 The next examples shows a few other important features of rwloadsim:
 * For loops can loop over a list of values or over a sequence of values
 * SQL statement can be made dynamic by the use of ampersand replacement similar to how sqlplus does it. Note that this needs to be explicitly enabled via a directive.
@@ -210,7 +210,7 @@ for t := 1 .. 10 loop
   /
 end loop;
 ```
-## Generating an awr report
+# Generating an awr report
 The next example shows a few more important features that are relevant for scripting:
 * Verify that the user actually provided the -l option, this also shows a simple example of conditional code. For details see the [conditional compilation rwlman page](https://oracle.github.io/rwloadsim/refman/conditional.html).
 * Write output to a file, which is explained further in [FILE.md](https://github.com/oracle/rwloadsim/blob/master/docs/FILE.md).
@@ -265,8 +265,9 @@ end loop;
 
 yt := null; # close the file
 ```
-## More examples
-The [public directory](https://github.com/oracle/rwloadsim/tree/master/public) of your rwloadsim installation has several scripts that are available for immediate use as documented [on the utilities rwlman page](https://oracle.github.io/rwloadsim/refman/utilities.html). A few examples of features used in these are:
-* [ashplot.rwl](https://github.com/oracle/rwloadsim/blob/master/public/ashplot.rwl) shows several examples of how an rwl script can call and use operating system commands; shows how SQL can be dynamically generated in a more complex way than ampersand replacement. 
-* [ociping.rwl](https://github.com/oracle/rwloadsim/blob/master/public/ociping.rwl) has an advanced example of conditional compilation; shows how multiple threads can be used.
-* [awrdump.rwl](https://github.com/oracle/rwloadsim/blob/master/public/awrdump.rwl) shows how PL/SQL can be called as an interface to the API of Oracle Cloud Infrastructure
+# More examples
+The [public directory](https://github.com/oracle/rwloadsim/tree/3.2.1/public) of your rwloadsim installation has several scripts that are available for immediate use as documented [on the utilities rwlman page](https://oracle.github.io/rwloadsim/refman/utilities.html). A few examples of features used in these are:
+* [ashplot.rwl](https://github.com/oracle/rwloadsim/blob/3.2.1/public/ashplot.rwl) shows several examples of how an rwl script can call and use operating system commands; shows how SQL can be dynamically generated in a more complex way than ampersand replacement. 
+* [ociping.rwl](https://github.com/oracle/rwloadsim/blob/3.2.1/public/ociping.rwl) has an advanced example of conditional compilation; shows how multiple threads can be used.
+* [awrdump.rwl](https://github.com/oracle/rwloadsim/blob/3.2.1/public/awrdump.rwl) shows how PL/SQL can be called as an interface to the API of Oracle Cloud Infrastructure
+* [ocp.rwl](https://github.com/oracle/rwloadsim/blob/3.2.1/public/ocp.rwl) which is the database variant of the scp command
