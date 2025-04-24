@@ -1,9 +1,9 @@
-## Background
+# Background
 Many database application transfer large amounts of data between the database and some client or application server, and often does that using one or many concurrent "streams" of data. This is in particular the case for data warehouse style applications that import or export to or from the database. There are often figures available for the transfer speeds of the physical network, but in addition to these, getting an actual measure on the "database wire" is in many cases valuable information.
 
 As part of the [RWP*Load Simulator](https://oracle.github.io/rwloadsim/), there is a tool that estimates the throughput between the database and the client. In addition to being part of the complete RWP*Load Simulator, this tool is also available completely stand-alone.
 
-## The netthroughput tool
+# The netthroughput tool
 The netthroughput tool measures _download_ (database to client) throughput by executing a query with the following properties:
 * Each row returned is close to 16kB in size.
 * Although not guaranteed random, each row is different from the previous and has a high entropy.
@@ -58,7 +58,7 @@ after which the mytp.csv file may contain
 20 1175.503 1174.662 924.683 924.655 0
 ```
 showing that the maximum throughput in both directions concurrently is around 1GB/s.
-## Documentation
+# Documentation
 The tool is documented using ```rwlman nettrhoughput``` if you have a full installation of
 the RWP\*Load Simulator. Otherwise, if you have a download of the generated executable, it 
 can be provided a -h option, which produces this output:
@@ -103,7 +103,7 @@ download and upload total, oci, and database time
 * When multiple concurrent streams are running, it is important that the start and therefore run at exactly the same time. If rampup is slow, the tool will warn about some streams being late and suggest a new value for the --rampup parameter.
 * For generating csv files, see below.
 
-## Generating csv output files
+# Generating csv output files
 You typically need to perform multiple executions with increasing values for the --concurrency option. To further analyze data from doing this, you can use the various csv options to create a csv file with the data.
 One suggestion is to use a loop like:
 ```
@@ -125,12 +125,12 @@ Note that each execution of the tool writes one line of data to the csv file and
 4. The logical upload throughput in MB/s
 5. The physical upload throughput in MB/s
 6. A value of 0 indicates the results are valid and that all concurrent streams started at the same time. A non zero value indicates some streams were late in starting making results unreliable. The actual value is the required value for the --rampup parameter.
-## Resource usage
+# Resource usage
 The tool has a relatively high resource consumption both on the database, on the client where it is executed, and on the network. 
 Although it is assumed that increased concurrency eventually will result in the network being the bottleneck, this cannot be 
 guaranteed. 
 If possible, it is therefore suggested to run "top" or similar on both the client and the database server to ensure neither of these reach cpu exhaustion.
-## Download
+# Download
 The command is available in both the full rwloadsim installation and in the stand alone binary distribution.
 With the full installation, you additionally have access to the complete man page if you type:
 ```
