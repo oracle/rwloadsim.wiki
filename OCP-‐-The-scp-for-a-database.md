@@ -1,12 +1,13 @@
+# Background
 The ocp utility is modelled over the scp utility and it can be used to copy a file between your system running ocp and a directory in a database. As simple examples, `ocp -l admin/{password}@//host/service myfile.txt DIRECTORY:` will copy the local file called myfile.txt to the named directory in the database, and similarly `ocp -l admin/{password}@//host/service DIRECTORY:thatfile.zip .` will copy the file called thatfile.zip from the named database directory to your local system. The database can be an Autonomous Database or an on premise database.
 
 In addition to copying to/from your local system from where you execute the ocp command, you can copy files between an Autonomous Database and a cloud bucket.
 
-## Copy between the database and your local file system
+# Copy between the database and your local file system
 
 In order to copy a file in either direction between your local file system and a database directory, a helper package must be installed in the database. It is recommended to perform the installation as a DBA as that will make the package available to all users. It can alternatively be installed for a non-DBA in which case only that user has access to it.
 
-### Preparing the database
+## Preparing the database
 
 To prepare the database by installing the rwl_ocp package, call ocp with the -l option to connect to the database and the --create-ocp option to install the package.
 A sample call and output is:
@@ -23,7 +24,7 @@ Public synonym rwl_ocp created and granted
 
 This needs to be done only once per database.
 
-### List available database directories
+## List available database directories
 
 To list the database directories that are available to some database user (not necessarily a DBA), call ocp with the --directories option. 
 A sample call and output is:
@@ -42,7 +43,7 @@ ORACLE_BASE                    /scratch/bengsig/app
 ORACLE_HOME                    /scratch/bengsig/oh2116h
 DATA_PUMP_DIR                  /scratch/bengsig/app/admin/r2116/dpdump/27FD17E4953A
 ```
-### Copy a file from local file system to the database
+## Copy a file from local file system to the database
 
 To copy a local file to the database, provide the source as a file name (possibly with a directory part)
 and the destination in the format DIRECTORY:file, where the part after the : can be omitted.
@@ -59,7 +60,7 @@ Oracle Database 21c Enterprise Edition Release 21.0.0.0.0 - Production
 Copying '/tmp/file.txt' to 'TMP:file.txt'
 ```
 
-### Copy a from a database directory to the local file system
+## Copy a from a database directory to the local file system
 
 The command to copy from the database to the local file system is like the previous one, except it is the source file that has the
 DIRECTORY:file format. 
@@ -76,7 +77,7 @@ Oracle Database 21c Enterprise Edition Release 21.0.0.0.0 - Production
 Copying 'TMP:file.txt' to '/tmp/file.txt'
 ```
 
-### Listing the contents of a database directory
+## Listing the contents of a database directory
 If your database is an Autonomous Database, you can list the contents of a database directory using the --list-directory option:
 ```
 ocp -l $(oltpconnect -A) --list-directory=DATA_PUMP_DIR
@@ -93,11 +94,11 @@ Contents of database directory 'DATA_PUMP_DIR'
 ```
 Note that at present, non Autonomous Databases do not have a way to list directory contents. If you can log in to the database server, you can get a listing there.
 
-## Copy files between the database and a cloud bucket
+# Copy files between the database and a cloud bucket
 Databases in Oracle Cloud Infrastructure, in particular Autonomous Databases have a predefined set of directories and can access cloud storage in so called buckets. 
 The ocp command can be used to copy files in either direction between such a database and a cloud bucket. 
 In order to do so, there are a few necessary preparation steps that must be done once for each tenancy and cloud user:
-### Create and Auth Token and add it as credentials
+## Create and Auth Token and add it as credentials
 In order to copy an a file from a database directory to a cloud bucket, you need to have an _Auth Token_. You may already have an one, which you can use to create the necessary cloud credential. 
 
 If you do not have an Auth Token, you can create one from your cloud console: Go to your own user under Identity->Users and select the option to create an Auth Token. Note that you can only have very few Auth Tokens and that the token identifier (a string of some 20 random characters) _will only be displayed once_, so you need to save it safely.
@@ -115,9 +116,9 @@ end;
 where the password is the contents of the Auth Token and the username is your email address. If you have access to multiple autonomous databases in the same tenancy, you need to add the Auth Token by calling dbms_cloud.create_credentail once for each database.
 The same auth token should be added to every database.
 Note that the credential name given as the first argument to dbms_cloud.create_credential is given to the ocp command using the --credential option and that doing so implies ocp copies between the database and the cloud bucket.
-### Creating a bucket
+## Creating a bucket
 From your OCI console, go to the Object Storage and create a bucket. This step needs to be repeated for multiple regions, but the same bucket can very well be used for multiple databases in the same region.
-### Identifying a bucket to ocp and listing bucket contents
+## Identifying a bucket to ocp and listing bucket contents
 A bucket is identified by two values: The credential name and a so called location URI.
 In most cases, however, the location URI is not provided directly but is created from three values: A region, a namespace and a bucket.
 These values must be given to ocp in addition to the -l option to log on to the database and a sample call (listing the bucket contents)
@@ -140,7 +141,7 @@ In stead of the last three arguments, you could have given the full location URI
 ocp -l admin/{password}@sample_tp --credential=credname --list-bucket\
   --location-uri=https://objectstorage.us-phoenix-1.oraclecloud.com/n/mytenancy/b/mybuck/o/
 ```
-### Copy a file between the database and the bucket
+## Copy a file between the database and the bucket
 If you provide exactly two arguments to ocp in addition to the arguments shown above, these two arguments are respectively
 the source and the destination file.
 One of these must be in the format DIRECTORY:filename and the other simply a file name and if the destination already exists
