@@ -1,6 +1,7 @@
+# Background
 There are many cases, where it is necessary to inspect sql execution plans or sql reports. This is typically done executing queries in SQL*Plus, where nicely formatting the output may be difficult. Similarly, you often need to make some experiments before getting the syntax correct. After installing rwloadsim, you have access to three utilities, sqlexplain, sqlreport and sqlmonitor, that make this quite simple. Provided credentials to connect as a user with necessary privileges (typically DBA or other with access to the awr repository and/or v$) and a sql_id, they write the output to stdout (for sqlexplain producing explain plan) or to a html file for sqlreport and sqlmonitor.  
 
-## sqlexplain
+# sqlexplain
 
 The sqlexplain utility takes a sql_id as input and writes an explain plan to stdout. Using the --help option, it shows the options:
 ```
@@ -37,7 +38,7 @@ Plan hash value: 2823379118
 ```
 Rather than providing sql_id, you can provide --sessionid and possibly --instance in which case the sql_id will be taken from v$session respectively gv$session.
 
-## sqlreport
+# sqlreport
 The sqlreport utility creates a sql report by calling dbms_sql_tune.report_sql_detail and writes the report to a html file which by default is named after the sql_id. Using the --help option, it shows the options:
 ```
 RWP*SQL Report Release 3.2.0.1 Production on Tue, 10 Dec 2024 14:21:29 UTC
@@ -57,7 +58,7 @@ Connected default database to:
 Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
 Wrote 56KiB to /var/www/html/sqlreports/8cwr9vd6bssf9.html
 ```
-## sqlmonitor
+# sqlmonitor
 The sqlmonitor utility is similar to sqlreport, except it generates html output from calling dbms_sql_monitor.report_sql_monitor. Using the --help option:
 ```
 RWP*SQL Monitor Release 3.2.0.1 Production on Tue, 10 Dec 2024 14:34:34 UTC
@@ -74,9 +75,9 @@ sqlid                    : exactly one sqlid must be given
    directory             : put file in directory in stead of current
 ```
 you can see that you can potentially control which of many actual sql monitor reports you want included. Otherwise, it is called like the sqlreport utility is.
-## Download
+# Download
 The utilities are included in both [the full download](https://github.com/oracle/rwloadsim/wiki/Installation-on-Linux) of rwloadsim, and as stand alone [generated executables](https://github.com/oracle/rwloadsim/wiki/Installing-generated-stand-alone-binaries). It is recommended that you use the full installation, and the utilities do not require a repository database.
-## Reference manual
+# Reference manual
 The reference manual to the utilities are available in the full download using rwlman or online at
 * https://oracle.github.io/rwloadsim/refman/sqlexplain.html
 * https://oracle.github.io/rwloadsim/refman/sqlreport.html
