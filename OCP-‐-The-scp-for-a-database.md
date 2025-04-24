@@ -11,13 +11,15 @@ In order to copy a file in either direction between your local file system and a
 To prepare the database by installing the rwl_ocp package, call ocp with the -l option to connect to the database and the --create-ocp option to install the package.
 A sample call and output is:
 
-```ocp -l admin/{password}@//sample_tp --create-ocp
+```
+ocp -l admin/{password}@//sample_tp --create-ocp
 
 RWP*OCP Release 3.2.1.0 Production on Thu, 24 Apr 2025 09:05:32 UTC
 Connected default database to:
 Oracle Database 21c Enterprise Edition Release 21.0.0.0.0 - Production
 Package rwl_ocp created
-Public synonym rwl_ocp created and granted```
+Public synonym rwl_ocp created and granted
+```
 
 This needs to be done only once per database.
 
@@ -27,7 +29,7 @@ To list the database directories that are available to some database user (not n
 A sample call and output is:
 
 ```
- ocp -l pdbadmin/{password}@//server/host --directories
+ocp -l pdbadmin/{password}@//server/host --directories
 
 RWP*OCP Release 3.2.1.0 Production on Thu, 24 Apr 2025 09:13:41 UTC
 Connected default database to:
