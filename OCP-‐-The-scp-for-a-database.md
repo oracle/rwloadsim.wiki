@@ -13,7 +13,7 @@ To prepare the database by installing the rwl_ocp package, call ocp with the -l 
 A sample call and output is:
 
 ```
-ocp -l admin/{password}@//sample_tp --create-ocp
+ocp -l admin/{password}@sample_tp --create-ocp
 
 RWP*OCP Release 3.2.1.0 Production on Thu, 24 Apr 2025 09:05:32 UTC
 Connected default database to:
