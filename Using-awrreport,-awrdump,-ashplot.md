@@ -167,7 +167,7 @@ Connected default database to:
 Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
 Dump file 2286054548_96950_97047.dmp of size 140652544 (134.1MiB) found in directory DATA_PUMP_DIR
 ```
-Once the dump is created, you can copy the file to either a cloud bucket or to your local system using [ocp](https://github.com/oracle/rwloadsim/wiki/OCP-%E2%80%90-The-scp-for-a-database)
+Once the dump is created, you can copy the file to either a cloud bucket or to your local system using [ocp](https://github.com/oracle/rwloadsim/wiki/OCP-%E2%80%90-The-scp-for-a-database).
 # Plotting the ash data
 The Active Session History data is available in two places: There is historic data available in dba_hist tables and there is online, in-memory database available in gv$ tables. The ashplot utility allows you to plot either over a certain date/time interval.
 
