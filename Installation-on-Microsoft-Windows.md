@@ -5,6 +5,8 @@ As for Linux, there are two different downloads available: A full installation t
 
 The full installation is named something like rwloadsim-Windows-x86_64-bin-3.2.1.zip, which you should unzip it into an empty directory. You subsequently need to set PATH to contain the expanded \bin directory (in addition to the directory with Instant Client or full Oracle installation).
 
-If you only are interested in the generated execuables, the download is named something like generated-Windows-x86_64-bin-3.2.1.zip, which you can unzip to any directory you prefer. It only contains the executables that can be called directly from the directory or you can chose to include the directory in PATH.
+If you only are interested in the generated executables, the download is named something like generated-Windows-x86_64-bin-3.2.1.zip, which you can unzip to any directory you prefer. It only contains the executables that can be called directly from the directory or you can chose to include the directory in PATH.
+
+Note that on Microsoft Windows, both the generated executables and rwloadsim itself are executed from the command line just like on Linux.
 
 If you are going to run actual simulations, you will need a repository database just like when running on Linux. However, do note that the standard oltp workload is _not_ available on Microsoft Windows.
