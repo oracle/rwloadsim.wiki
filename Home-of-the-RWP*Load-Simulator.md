@@ -6,17 +6,18 @@ used a previous version see [NEWS32.md](https://github.com/oracle/rwloadsim/blob
 of the update or [CHANGELOG.md](https://github.com/oracle/rwloadsim/blob/3.2.0/CHANGELOG.md) for all details.
 
 To get quickly up and running with the complete tool, follow the installation links on the right for either Linux or Windows.
-
-## Using the standard OLTP workload.
-
-Please follow the instructions at [OLTP.md](https://github.com/oracle/rwloadsim/blob/master/docs/OLTP.md) to quickly get the OLTP workload up and running.
-
 ## Utilities included with the RWP*Load Simulator
 A handful of utilities written as rwloadsim scripts are included with the RWP*Load Simulator. They are part of the full installation,
-but can alternatively be downloaded complete stand-alone, ready to put somewhere in your PATH [as described on this wiki page.](https://github.com/oracle/rwloadsim/wiki/Installing-stand-alone-binaries)
+but can alternatively be downloaded complete stand-alone, ready to put somewhere in your PATH [as described on this wiki page.](https://github.com/oracle/rwloadsim/wiki/Installing-stand-alone-binaries).
 
-These tools are:
+Some of these tools are:
  
 * [Measuring Oracle Net latency](https://github.com/oracle/rwloadsim/wiki/Measuring-Oracle-Net-Latency)
 * [Measuring Oracle Net throughput](https://github.com/oracle/rwloadsim/wiki/Measuring-Oracle-Net-Throughput)
 * [Using awrreport and awrdump](https://github.com/oracle/rwloadsim/wiki/Using-awrreport-and-awrdump)
+* [OCP - the "scp" for the database](https://github.com/oracle/rwloadsim/wiki/OCP-%E2%80%90-The-scp-for-a-database)
+* [Create an explain plan, sql report or sql monitor](https://github.com/oracle/rwloadsim/wiki/Using-sqlexplain,-sqlreport,-sqlmonitor)
+
+## Using the standard OLTP workload.
+
+Please follow the instructions at [OLTP.md](https://github.com/oracle/rwloadsim/blob/master/docs/OLTP.md) to quickly get the OLTP workload up and running.
