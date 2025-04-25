@@ -1,4 +1,4 @@
-Table of contents of these wiki pages
+# Table of contents of these wiki pages
 
 * [What IS the RWP*Load Simulator?](https://github.com/oracle/rwloadsim/wiki/What-IS-the-RWP*Load-Simulator%3F). A very short introduction to what the RWP*Load Simulator is - both as a scripting tool and to actually simulate load.
 * [Installation on Linux](https://github.com/oracle/rwloadsim/wiki/Installation-on-Linux). Details about how to install rwloadsim on Linux.
@@ -11,3 +11,7 @@ Table of contents of these wiki pages
 * [Using sqlexplain, sqlreport, sqlmonitor](https://github.com/oracle/rwloadsim/wiki/Using-sqlexplain,-sqlreport,-sqlmonitor). Show how these utilities can simplify creation of explain plan, sql reports, etc.
 * [Using ocp to copy files to/from a database](https://github.com/oracle/rwloadsim/wiki/OCP-%E2%80%90-The-scp-for-a-database). Show how to use ocp - the scp for a database - to copy files between a database directory and either your local system or a cloud bucket.
 
+# Users' guide and reference manual:
+
+* [Users Guide](https://oracle.github.io/rwloadsim/)
+* [Reference Manual](https://oracle.github.io/rwloadsim/refman/)
