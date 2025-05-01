@@ -5,6 +5,8 @@ The RWP*Load Simulator is a tool developed by the Real World Performance group a
 If you ever had a need to do any of these:
 
 * Write scripts for Linux (bash, awk, sed) that integrates easily with the Oracle database
+* Simplify repeated work you would otherwise do using SQL\*Plus
+* Exercise behavior with concurrent execution possibly in combination with session pools
 * Simulate workloads while experimenting with database or application side parameters
 * Experiment with different connection methods or different sizes of session pools
 * Exercise limits of your environment; find where the "hockey stick" curve bends
@@ -45,4 +47,15 @@ The RWP\*Load Simulator comes complete with users guide (to be read directly at 
 
 It is important to understand that rwloadsim is _not_ a general purpose application programming environment; it is a scripting and workload simulation tool. If you attempt using it beyond its design goals, you will quickly observe limitations. As just one example, it does not include a graphical interface, and the only reason you can get html pages with graphics out of it is that you can write code that generates html and code that calls gnuplot.
 
-You should typically start with a binary distribution (found at Github releases), but you can also build it from sources or just look the sources to get under the hood. It is written in C with use of flex and bison. It is strongly recommended that you also have gnuplot and that you have a place to put html files such that you can view them from a browser.
+You really should think of rwloadsim as four parts that in order of increasing complexity are:
+
+* A prebuilt, ready to use set of command line utilities that can be very useful in your daily work with the Oracle Database. The goal is simply to simply things, and some do little more than you could do using SQL\*Plus. Examples are utilities that measure Oracle Net performance, that generate SQL*Report or explain plans, and one that is similar to scp but with the remote end of the copy being a database directory.
+* The rwl language interpreter, that you can use to create your own scripts or use to do many sorts of simulations and experiments.
+* A comprehensive OLTP style workload that you can execute against your database for a diverse sort of experiments.
+* The possibility to create your own workload from scratch simulating _your_ real application.
+
+The first two are readily available to be used as is without anything further, and they are available on Linux as well as Microsoft Windows. The various prebuilt utilities are described individually on these wiki pages.  The OLTP style workload is available on Linux and it has some extra requirements such as a (preferably separate) database used as a results repository, and installation of several extra Linux utilities such as gnuplot and a httpd deamon.
+
+You should typically start with a binary distribution (found at [Github releases](https://github.com/oracle/rwloadsim/releases)). It is recommended that you also have gnuplot and that you have a place to put html files such that you can view them from a browser - to run the standard OLTP workload these are required.  
+
+To get under the hood, you can get the source code and build it yourself. It is written in C with use of flex and bison. 
