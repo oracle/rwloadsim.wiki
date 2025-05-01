@@ -22,7 +22,7 @@ It is important to understand that although rwloadsim does allow quite advanced 
 
 You really should think of rwloadsim as four parts that in order of increasing complexity are:
 
-* A prebuilt, ready to use set of command line utilities that can be very useful in your daily work with the Oracle Database. The purpose of these are to simply routine things, and some do little more than you could do using SQL\*Plus. Examples are utilities that measure Oracle Net performance, generate SQL*Report, explain plans, awr reports or exports, and one that is similar to scp except the "remote end" of the copy is a database directory.
+* A prebuilt, ready to use set of command line utilities that can be helpful in your daily work with the Oracle Database. The purpose of these are to simplify routine things, and some do little more than you could do using SQL\*Plus. Examples are utilities that measure Oracle Net performance, generate SQL monitor or report, explain plans, awr reports or exports, and one that is similar to scp except the "remote end" of the copy is a database directory.
 * The rwl language interpreter, that you can use to create your own scripts or use to do many sorts of simulations and experiments.
 * A comprehensive OLTP style workload that you can execute against your database for a diverse sort of experiments.
 * The possibility to create your own workload from scratch simulating _your_ real application.
