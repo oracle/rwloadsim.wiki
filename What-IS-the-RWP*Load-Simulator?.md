@@ -22,14 +22,14 @@ It is important to understand that rwloadsim is _not_ a general purpose applicat
 
 You really should think of rwloadsim as four parts that in order of increasing complexity are:
 
-* A prebuilt, ready to use set of command line utilities that can be very useful in your daily work with the Oracle Database. The goal is simply to simply things, and some do little more than you could do using SQL\*Plus. Examples are utilities that measure Oracle Net performance, generate SQL*Report, explain plans awr reports or exports, and one that is similar to scp except the "remote end" of the copy is a database directory.
+* A prebuilt, ready to use set of command line utilities that can be very useful in your daily work with the Oracle Database. The purpose of these are to simply routine things, and some do little more than you could do using SQL\*Plus. Examples are utilities that measure Oracle Net performance, generate SQL*Report, explain plans, awr reports or exports, and one that is similar to scp except the "remote end" of the copy is a database directory.
 * The rwl language interpreter, that you can use to create your own scripts or use to do many sorts of simulations and experiments.
 * A comprehensive OLTP style workload that you can execute against your database for a diverse sort of experiments.
 * The possibility to create your own workload from scratch simulating _your_ real application.
 
 The first two are readily available to be used as is without anything further, and they are available on Linux as well as Microsoft Windows. The various prebuilt utilities are described individually on these wiki pages.  The OLTP style workload is available on Linux and it has some extra requirements such as a (preferably separate) database used as a results repository, and installation of several extra Linux utilities such as gnuplot and a httpd deamon.
 
-You should typically start with a binary distribution (found at [Github releases](https://github.com/oracle/rwloadsim/releases)). It is recommended that you also have gnuplot and that you have a place to put html files such that you can view them from a browser - to run the standard OLTP workload these are required.  
+It is strongly recommended that you start with a binary distribution (found at [Github releases](https://github.com/oracle/rwloadsim/releases)). It is suggested that you also have gnuplot and that you have a place to put html or image files such that you can view them from a browser; if you are going to run the standard OLTP workload these are required. If your interest _only_ is the first of the four points above, there is a distribution that only contains those utilities.
 
 To get under the hood, you can get the source code and build it yourself. It is written in C with use of flex and bison. 
 
