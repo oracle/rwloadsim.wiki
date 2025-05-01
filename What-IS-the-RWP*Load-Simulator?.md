@@ -43,7 +43,7 @@ end if;
 You can execute ```rwloadsim --deptno=20 emp.rwl```
 and you will get a list of employees in department 20.
 
-The RWP\*Load Simulator comes complete with users guide (to be read directly at Github), reference documentation (available after install), simple demos to get you started and a complete oltp workload. The latter is vaguely similar to Swingbench. 
+The RWP\*Load Simulator comes complete with [users guide](https://github.com/oracle/rwloadsim/blob/master/docs/index.md), reference documentation (available after Linux install as classic man pages or [online here](https://oracle.github.io/rwloadsim/refman/)), simple demos to get you started and a complete oltp workload. The latter is vaguely similar to Swingbench. 
 
 It is important to understand that rwloadsim is _not_ a general purpose application programming environment; it is a scripting and workload simulation tool. If you attempt using it beyond its design goals, you will quickly observe limitations. As just one example, it does not include a graphical interface, and the only reason you can get html pages with graphics out of it is that you can write code that generates html and code that calls gnuplot.
 
