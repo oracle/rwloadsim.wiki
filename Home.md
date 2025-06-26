@@ -4,11 +4,11 @@
 * [Installation on Linux](https://github.com/oracle/rwloadsim/wiki/Installation-on-Linux). Details about how to install rwloadsim on Linux.
 * [Installation on Microsoft Windows](https://github.com/oracle/rwloadsim/wiki/Installation-on-Microsoft-Windows). Details about how to install rwloadsim on Microsoft Windows.
 * [Utilities included with rwloadsim](https://github.com/oracle/rwloadsim/wiki/Utilities-included-with-rwloadsim). This page gives a brief overview of the the utilities include with rwloadsim and how you can install them.
-* [Measuring Oracle Net Latency](https://github.com/oracle/rwloadsim/wiki/Measuring-Oracle-Net-Latency) Explains how to use the utilities such as ociping to measure Oracle Net roundtrip times.
-* [Measuring Oracle Net Throughput](https://github.com/oracle/rwloadsim/wiki/Measuring-Oracle-Net-Throughput). Discuss how the netthrougput tool can be used to estimate the throughput from your Oracle Database to your application server.
-* [Using awrreport, awrdump and other tools](https://github.com/oracle/rwloadsim/wiki/Using-awrreport,-awrdump,-ashplot). Discuss the various utilities to generate awr reports, awr dumps (including upload to an Oracle Cloud Infrastructure bucket), create ASH plots, etc.
-* [Using sqlexplain, sqlreport, sqlmonitor](https://github.com/oracle/rwloadsim/wiki/Using-sqlexplain,-sqlreport,-sqlmonitor). Show how these utilities can simplify creation of explain plan, sql reports, etc.
-* [Using ocp to copy files to/from a database](https://github.com/oracle/rwloadsim/wiki/OCP-%E2%80%90-The-scp-for-a-database). Show how to use ocp - the scp for a database - to copy files between a database directory and either your local system or a cloud bucket.
+ * [Measuring Oracle Net Latency](https://github.com/oracle/rwloadsim/wiki/Measuring-Oracle-Net-Latency) Explains how to use the utilities such as ociping to measure Oracle Net roundtrip times.
+ * [Measuring Oracle Net Throughput](https://github.com/oracle/rwloadsim/wiki/Measuring-Oracle-Net-Throughput). Discuss how the netthrougput tool can be used to estimate the throughput from your Oracle Database to your application server.
+ * [Using awrreport, awrdump and other tools](https://github.com/oracle/rwloadsim/wiki/Using-awrreport,-awrdump,-ashplot). Discuss the various utilities to generate awr reports, awr dumps (including upload to an Oracle Cloud Infrastructure bucket), create ASH plots, etc.
+ * [Using sqlexplain, sqlreport, sqlmonitor](https://github.com/oracle/rwloadsim/wiki/Using-sqlexplain,-sqlreport,-sqlmonitor). Show how these utilities can simplify creation of explain plan, sql reports, etc.
+ * [Using ocp to copy files to/from a database](https://github.com/oracle/rwloadsim/wiki/OCP-%E2%80%90-The-scp-for-a-database). Show how to use ocp - the scp for a database - to copy files between a database directory and either your local system or a cloud bucket.
 * [Using rwloadsim for scripting](https://github.com/oracle/rwloadsim/wiki/Using-rwloadsim-for-scripting). A general discussion about how you can use rwloadsim as a scripting tool for _your_ environment.
 
 # Users' guide and reference manual:
