@@ -14,7 +14,7 @@ Some of these tools are:
  
 * [Measuring Oracle Net latency](https://github.com/oracle/rwloadsim/wiki/Measuring-Oracle-Net-Latency)
 * [Measuring Oracle Net throughput](https://github.com/oracle/rwloadsim/wiki/Measuring-Oracle-Net-Throughput)
-* [Using awrreport and awrdump](https://github.com/oracle/rwloadsim/wiki/Using-awrreport-and-awrdump)
+* [Using awrreport and awrdump](https://github.com/oracle/rwloadsim/wiki/Using-awrreport,-awrdump,-ashplot)
 * [OCP - the "scp" for the database](https://github.com/oracle/rwloadsim/wiki/OCP-%E2%80%90-The-scp-for-a-database)
 * [Create an explain plan, sql report or sql monitor](https://github.com/oracle/rwloadsim/wiki/Using-sqlexplain,-sqlreport,-sqlmonitor)
 
