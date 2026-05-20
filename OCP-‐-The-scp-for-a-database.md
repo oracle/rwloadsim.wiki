@@ -23,7 +23,7 @@ Oracle Database 21c Enterprise Edition Release 21.0.0.0.0 - Production
 Package rwl_ocp created
 Public synonym rwl_ocp created and granted
 ```
-This needs to be done only once per database.
+If done as administrator (which is recommended), this needs to be done only once per database.  If you don't have administrator access, it needs to be done once per database per user.
 
 ## List available database directories
 
