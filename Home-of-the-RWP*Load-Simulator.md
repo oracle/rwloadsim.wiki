@@ -1,5 +1,5 @@
 ## A brief description
-To get a brief description of what rwloadsim is, click [this wiki page](https://github.com/oracle/rwloadsim/wiki/What-IS-the-RWP*Load-Simulator%3F), [the users' guide](https://oracle.github.io/rwloadsim/), or go look at its [github repository](https://github.com/oracle/rwloadsim/tree/3.2.1).
+To get a brief description of what rwloadsim is, click [this wiki page](https://github.com/oracle/rwloadsim/wiki/What-IS-the-RWP*Load-Simulator%3F), [the users' guide](https://oracle.github.io/rwloadsim/), or go look at its [github repository](https://github.com/oracle/rwloadsim/tree/3.3.0).
 
 The latest release 3.3.0 can be [downloaded here](https://github.com/oracle/rwloadsim/releases/tag/v3.3.0). If you have
 used a previous version see [NEWS33.md](https://github.com/oracle/rwloadsim/blob/3.3.0/docs/NEWS33.md) for a brief overview
