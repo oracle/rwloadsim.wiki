@@ -1,9 +1,9 @@
 ## A brief description
 To get a brief description of what rwloadsim is, click [this wiki page](https://github.com/oracle/rwloadsim/wiki/What-IS-the-RWP*Load-Simulator%3F), [the users' guide](https://oracle.github.io/rwloadsim/), or go look at its [github repository](https://github.com/oracle/rwloadsim/tree/3.2.1).
 
-The latest release 3.2.1 can be [downloaded here](https://github.com/oracle/rwloadsim/releases/tag/v.3.2.1). If you have
-used a previous version see [NEWS32.md](https://github.com/oracle/rwloadsim/blob/3.2.1/docs/NEWS32.md) for a brief overview
-of the update or [CHANGELOG.md](https://github.com/oracle/rwloadsim/blob/3.2.1/CHANGELOG.md) for all details.
+The latest release 3.3.0 can be [downloaded here](https://github.com/oracle/rwloadsim/releases/tag/v.3.3.0). If you have
+used a previous version see [NEWS33.md](https://github.com/oracle/rwloadsim/blob/3.3.0/docs/NEWS33.md) for a brief overview
+of the update or [CHANGELOG.md](https://github.com/oracle/rwloadsim/blob/3.3.0/CHANGELOG.md) for all details.
 
 To get quickly up and running with the complete tool, follow the installation links on the right for either Linux or Windows.
 ## Utilities included with the RWP*Load Simulator
