@@ -1,6 +1,6 @@
 A standard installation of the full RWP*Load Simulator is done using these steps:
 
-* If you do not already have an Oracle installation, download and install an appropriate version of [Instant Client Basic Lite](https://www.oracle.com/database/technologies/instant-client/linux-x86-64-downloads.html). At present (2024) version 23 is suggested if you have the requirements to e.g. version of glibc; otherwise version 19 is suggested. On ARM64, only version 19 is available.  The zip version is recommended rather than the rpm version.
+* If you do not already have an Oracle installation, download and install an appropriate version of [Instant Client Basic Lite](https://www.oracle.com/database/technologies/instant-client/linux-x86-64-downloads.html). At present (2026) version 23 is suggested if you have the requirements to e.g. version of glibc; otherwise version 19 is suggested. The zip version is recommended rather than the rpm version.
 * Unzip the file somewhere and set both of LD_LIBRARY_PATH and PATH to include the directory that was unzipped. You need to set the two environment variables even if you decided to download and install the rpm version.
 * If you already have an Oracle installation, just make sure LD_LIBRARY_PATH and PATH are set properly.
 * Download the latest full release of the rwloadsim software from [GitHub releases](https://github.com/oracle/rwloadsim/releases).
@@ -15,3 +15,5 @@ A standard installation of the full RWP*Load Simulator is done using these steps
 * If you have a secondary repository schema you first need to run rwlgrants.sql in your primary repository schema, and then run rwlsynonyms.sql and rwlviews.sql in the secondary schema.
 
 For further details including other options for installation, creation of the repository database to save simulation results, etc. see the detailed instructions as [INSTALL.html](https://oracle.github.io/rwloadsim/INSTALL.html).
+
+An ARM64 version can be made upon request or compiled from the source code.
