@@ -18,4 +18,4 @@
 
 # Source code
 
-Please _never_ use the branch called master, which is *no longer being updated*. Always use the branch that is named after the latest production release. Currently, this is [3.2.1](https://github.com/oracle/rwloadsim/tree/3.3.0).
+Please _never_ use the branch called master, which is *no longer being updated*. Always use the branch that is named after the latest production release. Currently, this is [3.3.0](https://github.com/oracle/rwloadsim/tree/3.3.0).
