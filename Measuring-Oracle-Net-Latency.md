@@ -98,3 +98,4 @@ With the full installation, you additionally have access to the complete man pag
 ```
 rwlman connping
 ```
+The install the full installation, see [these instructions for Linux](https://github.com/oracle/rwloadsim/wiki/Installation-on-Linux) or [these instructions for Windows]() 
