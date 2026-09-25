@@ -39,7 +39,7 @@ Plan hash value: 2823379118
 |   2 |   INDEX STORAGE FAST FULL SCAN| PRODUCTS_PK |  10000 |     2   (0)| 00:00:01 |
 --------------------------------------------------------------------------------------
 ```
-Rather than providing sql_id, you can provide --sessionid and possibly --instance in which case the sql_id will be taken from v$session respectively gv$session.
+Rather than providing sql_id, you can provide --sessionid and possibly --instance in which case the sql_id will be taken from v$session respectively gv$session. If you have access to the database server, where you can see the process number of the database server process, you can use --spid to get the session id from v$process. These two options also exist in sqlreport and sqlmonitor.
 
 # sqlreport
 The sqlreport utility creates a sql report by calling dbms_sql_tune.report_sql_detail and writes the report to a html file which by default is named after the sql_id. Using the --help option, it shows the options:
