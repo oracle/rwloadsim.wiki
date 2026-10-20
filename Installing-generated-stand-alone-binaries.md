@@ -1,0 +1,11 @@
+If your interest in rwloadsim is _only_ to use the standard utilities such as ociping, awrdump, ocp, etc, you can download these completely stand alone as pre-generated binaries.  In addtion to the actual download, you need Instant Client, and you should follow these steps:
+
+* Download and install [Instant Client Basic Lite.](https://www.oracle.com/database/technologies/instant-client/linux-x86-64-downloads.html) The zip version is recommended rather than the rpm version and you are suggested to use the latest version available. Versions older than 19 are _not_ supported.
+* Unzip the file somewhere and set both of LD_LIBRARY_PATH and PATH to include the directory that was unzipped. You need to set the two environment variables even if you decided to download and install the rpm version.
+* Download and install the latest stand alone distribution from [github rwloadsim releases](https://github.com/oracle/rwloadsim/releases); the file will be called something like generated-linux-x86_64-bin-3.2.1.tgz.
+* Run tar -zxvf on the downloaded file. You can either do it into an existing directory that is in your PATH or in a new directory created for the purpose that you subsequently include in PATH.
+* If you have the ability to do so, you can very well put both instant client and the the stand alone binaries into directories that are shared to multiple systems e.g. via NFS.
+* An Oracle 19 (or newer) client environment and Oracle Linux 7 (or other distribution with glibc 2.14 or newer) is required. If you are using an older systems, use the file with a name like generated-11-linux-x86_64-bin-3.2.1.tgz, which only requires Oracle 11 and glibc 2.7. In that file, the executables are called ociping11 etc. as they are compiled and linked in an Oracle Client version 11.2. It only contains a small subset of executables.
+* Note that while the tgz (or zip on Windows) file contains a number of generated binaries, you can simply remove those you don't need, or you can copy those of your interest to other systems (that have the necessary Oracle Client).
+
+On Microsoft Windows, you will similarly need to have an Oracle Instant Client environment release 19 or newer. See the [Windows Installation wiki](https://github.com/oracle/rwloadsim/wiki/Installation-on-Microsoft-Windows) for details.
